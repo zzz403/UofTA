@@ -1,0 +1,35 @@
+export const start = [95.39, -17],
+  finish = [-36.1, 80.62]
+// Navigation bearings are relative to the axis from Gerstein to Convocation Hall.
+export const across = [
+  start,
+  [88, -17],
+  [78, -15.4],
+  [68, -13],
+  [61, -8],
+  [52, 0],
+  [42, 8.2],
+  [32, 17.8],
+  [19, 27.3],
+  [10, 37.4],
+  [-3, 46.7],
+  [-12, 56.4],
+  [-22.7, 65.1],
+  [-29, 73.6],
+  finish,
+]
+export const paved = [
+  start,
+  [88, -17],
+  [80, -15],
+  [80, 5],
+  [77, 21],
+  [69, 37],
+  [56, 53],
+  [39, 67],
+  [20, 77],
+  [1, 82],
+  [-17, 79],
+  [-29, 74],
+  finish,
+]

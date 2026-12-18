@@ -1,0 +1,148 @@
+AB astronomy
+AD registrar
+AH muzzoHall
+AN annesleyHall
+AP anthropologyBuilding
+BA bahen
+BC birgeCarnegie
+BF brownHouse brownTurret bancroftLabs bancroftWest
+BI clearedSite
+BL bissellNorth bissellStreet bissellEntrance
+BN benson
+BR brennan
+BS stBasil
+BT baderTheatre
+BW burwashHall burwashCharles
+CA coOp
+CG canadianaGallery
+CH @conHall
+CN chestTower chestBase
+CO universityWomen
+CR carrHall
+CS continuingStudies
+CU cumberlandHouse
+CX communications
+DA daniels studios
+DC donnellyCentre
+DN dentalClinic dentalLabs
+DR prichardHouse
+EA engineeringAnnex
+EH elmsleyHall elmsleyClock
+EJ musicEast musicWest musicWalk macmillanStage
+EM emmanuelCollege
+EP stewartFront stewartTurrets stewartMurray stewartWest stewartRoof
+ER earlyLearning
+ES earthLabs earthRamp bancroft
+EX examCentre
+FA spadinaTower spadinaMall
+FC clubHouse
+FE bloorEntrance bloorStreet huronSchool schoolTheatre schoolGym
+FG fitzGerald
+FH falconerHall
+FI fieldsInstitute
+GA gageInstitute
+GB galbraith
+GC goldringCentre
+GD graduateGate graduateSpadina graduateHarbord graduateCourt
+GE gluskinHouse gluskinCourt
+GI ignatieffTheatre
+GM studioTheatre
+GO highPerformanceSport
+GR grahamLibrary
+GS deanHouse
+GU graduateUnion
+HA haultainBuilding
+HH hartHouse memorial
+HI hildaMain hildaWings
+HS healthSciences
+HU huronTower
+IA ramsayHouse
+IN innisMain sussexFront
+IR industrialHouse
+IS innisResidence
+JH jackmanHumanities
+JP musicSouth
+KL kellyLibrary
+KP koffler
+KS kofflerCentre
+KX @knox
+LA larkinHall
+LB lowerBurwash
+LC lorettoCollege
+LG faskenHouse
+LI lillianMassey
+LM chemistry chemistryAddition millerLabs davenportWing
+LW jackmanLaw flavelleHouse
+M2 marsWestTower marsLabs marsCollegeWing
+MA masseySouth masseyResidences masseyCourt
+MB mining
+MC mechanicalEngineering
+ME queensParkHouse
+MG margaretAddison
+MK observatoryHouse observatoryDome
+ML coachHouse
+MM mowatHouse
+MO morrisonTower morrisonStreet morrisonDining
+MP physicalLabs
+MR mcmurrichBuilding
+MS @medical
+MU devonNorth devonSouth devonGarden
+MY myhal
+NB northBorden
+NC wetmoreQuad wilsonQuad wetmoreStreet classicAvenue wilsonStreet
+NF fryeHall
+NL naylorBuilding
+NR residenceWest residenceFront eastCourt
+OA boardFront adminRoof adminSides adminCourt
+OH odetteHall
+OI oiseBuilding
+PB leslieDan
+PG physicalGeography
+PI pontificalInstitute
+PR prattLibrary
+PT prattBuilding
+RB rareBooks fisherWestStair fisherPergola
+RG regis
+RJ rowellJackman
+RL robarts common
+RM mccaulStreet mccaulLaneway
+RS rosebrughBuilding
+RT rotman rotmanNorth
+RU rehabUniversity rehabSimcoe
+RW wrightEast wrightTheatre wrightNorth wrightHuron
+SB southBorden
+SC sussexCourt
+SD wilson
+SF fleming
+SI @simcoeDetails
+SK socialWork
+SM @gerstein
+SO stewartObservatory observatoryCourt
+SR sorbaraHall
+SS smithTerrace sidneySmith
+SU commonsCollege commonsHuron commonsNorth
+SX sussexHouses
+TC trinity
+TF teefy
+TH torontoTheology
+TR soldiers
+TT spadinaCollege
+UB burwashUpper burwashRoad burwash
+UC @university
+UP unionHouse unionRooms
+VA varsityArena varsityStand varsityBoard
+VC victoria
+VI visitorsCentre
+VP varsityPavilion
+WA annexHouse
+WB wallberg
+WE wetmoreQuad wetmoreStreet
+WI wilsonQuad wilsonStreet
+WO bloorBase bloorTower
+WR jackmanStudio mccainPavilion mccarthyHouse jackmanCourt
+WS harbord spadina southCourt
+WT whitneyWest whitneyEast whitneyNorth
+WW macArthurHouse kruger bronfmanCourt
+WY wycliffeHall
+XG designCommons designNeighbours
+ZC zionChapel

@@ -1,0 +1,24 @@
+{
+  "name": "uofta",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node tools/course.mjs && npm run build:trials && npm run build:web",
+    "bake": "node tools/bake.mjs 144",
+    "start": "node server/main.mjs",
+    "test": "node --test --test-concurrency=1 \"test/*.test.mjs\"",
+    "build:sections": "node tools/campus/sections.mjs --write",
+    "build:trials": "node tools/trials.mjs && node tools/bundles.mjs",
+    "build:web": "node build.mjs && node tools/publish.mjs",
+    "check:campus": "CAMPUS_ALL_ROUTES=1 node --test --test-name-pattern=George test/scene.test.mjs",
+    "dev": "npm run build:web && npm start"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "three": "^0.180.0"
+  },
+  "engines": {
+    "node": "^22.16.0 || 24.x"
+  },
+  "description": "An unofficial Three.js campus game set at the University of Toronto."
+}
