@@ -1,14 +1,14 @@
 ---
-name: Campus idea · 校园建议
-about: Suggest a place, a detail, a route or something to do on campus. 分享地点、路线或玩法。
+name: Campus suggestion
+about: Suggest a new place, a correction or an idea for the game.
 ---
 
-### Place or route · 地点或路线
+### What would you add or change?
 
-<!-- A place code, building name or game link is enough. 可以直接写地图编号。 -->
+### Location or feature
 
-### What would you add or change? · 希望添加或修改什么？
+<!-- If this is about a specific spot, include a place code, game link or nearby landmark. -->
 
-### References · 参考资料
+### References
 
-<!-- Optional. Link to a public source or share your own image with personal details removed. 可选，欢迎提供公开资料链接。 -->
+<!-- Optional. Link to a public source or share your own image with personal details removed. -->

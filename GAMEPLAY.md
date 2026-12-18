@@ -1,118 +1,59 @@
-# 三场赶时间的比赛
+# Gameplay and controls
 
-从主菜单点「选择赛道」。每条赛道都有自己的校园榜、个人记录和中英文操作提示。电脑可在选关页用方向键或数字 1、2、3 选关，回车开跑。比赛中按 P 暂停，N 切换雨后日光与夜景。开局前点太阳或月亮也能切换。手机竖屏和横屏均可游玩。
+[Open UofTA](https://augz.ai/uoft?lang=en) in a desktop or mobile browser. Choose **Free roam** to explore without a timer or **Select track** to start a race.
 
-| 赛道 | 出发和终点 | 参考长度 | 时间 |
-| --- | --- | ---: | ---: |
-| 雨后赶课 · After the Rain | Gerstein Library → Convocation Hall | 168 m | 50 秒 |
-| 圣乔治街竞速 · St. George Rush | Bahen Centre → Robarts Library | 552 m | 150 秒 |
-| 期末赶考 · Finals Drive | 杰克曼儿童研究所 → 考试中心 | 2,013 m | 150 秒 |
+## Free roam
 
-距离按路线中心线估算。绕路、超车、滑行和下车位置会影响结算里的实际路程。计时赛中按住 Shift 冲刺或加速。手机上可同时操作摇杆、加速和动作键，轻点加速可以锁定，再点一次释放。
+The map groups 200 locations into eight areas. Search by name, building code or alias in either language. Select a result to preview the route and estimated walking time. Choose **Visit** to go there immediately or **Guide me** for walking directions. Underground, the map switches to a [floor plan](docs/landmark.md#layout).
 
-## 雨后赶课
+Markers near buildings open short stories about the people who studied there, campus history and research. The [field guide](docs/field-guide.md) lists the sources. Bikes and cars are available around campus. You can leave a vehicle and return to it during the same visit.
 
-刚下课，下一堂课在 Convocation Hall。穿过大草坪，或在环路的人群中借过。WASD 移动，鼠标环顾，空格跳跃，E 请同学让路，M 看手机。跳过水坑后在干地落脚会恢复体力。看地图时仍在计时。这个赛道保留了最初的规则和已有成绩。
+## Controls
 
-## 圣乔治街竞速
-
-从 Bahen 门前出发。整条街道两侧都能通过，只有 Robarts 前的终点线计入完赛。箭头给出终点方向，途中没有强制打卡。街上有下课的学生、车流、积水、锥桶和施工围挡。左右两条车道都能触发路面加速带，同一处只能用一次。
-
-路线允许自行探索。只在能交互的位置显示动作键。R 或右上角重置会退回到附近的安全位置，并消耗 2 秒。
-
-## 期末赶考
-
-刚在杰克曼儿童研究所复习完。从 McCain Pavilion 的 Spadina Road 一侧出发。第一眼能看到研究所大门，倒计时结束前视线会转回路面。系统开启减少动态效果时，镜头从一开始就朝前。
-
-| 场景 | 键盘 | 触屏 |
-| --- | --- | --- |
-| 加速、调整车道 | W 给油，A 和 D 左右移动，Shift 加速 | 按住油门，摇杆左右转向。也可只用摇杆向前或斜推 |
-| 减速、倒车 | S 减速，停稳后继续按可倒车。空格只刹车 | 按住刹车。需要倒车时松开刹车，向后拉摇杆 |
-| 转弯 | 出现转弯提示后，按对应的 A 或 D，可同时按空格或 S 刹车 | 一只手按住刹车，另一只手向弯道方向拨摇杆 |
-| 到站 | 在橙色区域按住刹车，停稳后自动下车 | 按住刹车，出现双手后向终点跑 |
-
-游戏会辅助车身沿着街道的弧线行驶。沿途依次左转入 Bloor St W、右转入 St. George St、左转入 College St、右转入 McCaul St。左侧小地图能提前看弯。尽量在入弯前把速度降至 45 km/h 以下。顺利过弯能得到 1.75 秒加速，过快会打滑。在窄路遇到前车时可先松油门，等另一侧有空位再通过。R 返回最近已通过路口的出口，消耗 2 秒。
-
-车速越快，能提前打方向的距离就越长，大约在路口前 20 至 29 米。按对方向后可以松手，入弯后还能轻推方向修正行驶路线。错过提示时车会在路口前减速，再按提示方向给油即可继续。
-
-终点设在 255 McCaul St 的门前。刹停后仍在计时，跟着方格旗跑完最后几米。结算显示跑完全程的时间、平稳过弯数、碰撞数和刹停时刻。
-
-## 车与自由漫游
-
-[前草坪的滑板手](https://www.augz.ai/uoft?lang=zh&place=DJ)绕草坪巡游，身后拖着音箱和小车。在 [Bahen 门口](https://www.augz.ai/uoft?lang=zh&place=WRAP)面朝餐车，按 Q 选蒜香或辣味，按 E 花 6 张餐券买一份沙威玛。再按 E 吃三口，吃完加速 18 秒。
-
-在车内按 Q 换下一台，按 Z 切回上一台。N 独立切换昼夜。
-
-自由漫游中，街车和地库车都能驶上草坪、广场和小路。按 A 或 D 自由转向，按住 Shift 加速。草地阻力较大。过窄的地方车身会被挡住，遇到可能刮底的高台阶可以按住 S 倒车绕行。计时赛仍按各赛道的规则驾驶。
-
-徒步时按空格或点「跳跃」。平视时能看见迈出的那只鞋，稍微低头就能看到抬膝、收脚和落地。原地连跳会交替抬脚，移动时跟随起跳前的步伐。漫游跳跃不消耗体力，墙壁和车辆仍会挡路。骑车或开车时空格用于刹车。
-
-自行车要走到车旁取用。靠近车辆时按 B 上车，再按 B 下车。离开汽车前需要减速，身旁也需要留出空间。自行车会停在下车处。E 可打车铃或鸣笛。在圣乔治街上，汽车接近停稳后，E 会变成掉头，转身需要空位。触屏上对应按钮随距离和状态出现。
-
-想从[大草坪地下车库](docs/landmark.md)开到地面，按 M 搜 P1，选「前往」。8c 柱旁按 B 上车，W 驶出车位，右转朝北墙的 N 开，到 Vehicle Exit 标志再右转。看到「松开转向循道」时保持油门，松开 A 和 D。按住 S 或向后拉摇杆可以倒车。到了地面，空格刹停，留出空间后按 E 掉头，沿 PARK 指示开回车库。下车后可以在原地找回这辆车。
-
-从自由漫游进入 Front Campus，按 G 或点大鹅按钮开始 Goose Attack。30 秒内按顺序找回三页讲义，靠近大鹅时可用口哨拉开距离。大鹅只在漫游出现，不加入选关和校园榜。靠近楼前可按 I 或点击浮标查看历史和学科介绍。详见[校园导览及资料来源](docs/field-guide.md)。
-
-## 排名与分享
-
-- 正式版完赛后可以填写昵称发布到对应赛道的校园榜。撤下公开成绩后，本机记录仍保留。
-- 同一赛道的新旧驾驶成绩一起排名。已经打开的旧版也可以完成这局并提交。再跑出更快成绩会更新自己原来的名次。
-- Cloudflare 个人版和离线单文件只记录本机成绩。不同域名的个人记录彼此独立。
-- 分享链接可以带 `?lang=zh&track=exam` 或 `?lang=en&track=george&time=night` 预选比赛。换成 `?lang=zh&place=ANNEX` 或 `?lang=zh&place=EX` 可在漫游中直接查看两栋楼。
-
-赛车规则、临时障碍、取车点、车流和停车区是游戏设计。道路使用校园三维地图，建筑室内只通过部分门窗呈现近似深度。行驶方向、车速和路权以现实交通标志为准。模型依据见[地图与赛道说明](docs/after-rain.md)。
-
----
-
-
-## 设计档案 · 经典赛道实验
-
-下文记录开发早期的取舍和备选方案。当前玩法以上文和游戏界面为准。
-
-### 第一件事是让两条路都值得选
-
-我会把最关键的选择放在图书馆门口。抬头能看见环路上的学生正分批通过，草坪上有一条窄窄的干地。你只需要判断这次能不能赶上人群缺口。
-
-用游戏内手机标出的两条路线、同一条赛道和同一套持续冲刺的自动操作做了几次对照。操作来自 test/course.mjs，移动、体力、积水和碰撞均由正式游戏规则判定。数据用于比较策略，不代表真人平均用时或最快纪录。
-
-| 路线 | 策略 | 结果 |
-| --- | --- | --- |
-| 草坪，约 167 米 | 不跳，不借过 | 43.82 秒，踩水 7 次 |
-| 草坪 | 只在积水前起跳 | 39.73 秒 |
-| 草坪 | 既起跳也借过 | 36.63 秒 |
-| 铺装环路，约 193 米 | 遇到人群也不借过 | 50 秒超时，已走约 179 米 |
-| 铺装环路 | 挑准时机借过 | 43.98 秒 |
-
-现在直穿草坪一路踩水也和熟练走环路差不多快。下一版的目标是让一位路线熟练的玩家走环路时也有机会接近草坪线，两个打法都能创造个人最佳。建议先把同等熟练度下的用时差调到约 1 至 3 秒，再请同学实际试玩。
-
-#### 人流空档
-
-- 出门前看到一批打伞的同学横穿步道，队尾与下一批之间有一段可预判的空档。人群迎面时会有交谈声，缺口出现时能看见铺装上的反光。
-- 看准空档按 E 借过，前面的同学向两边侧一步，连续穿过两批人能回一点体力。盲目连按会浪费冷却。草坪保留原来的干地起跳、干地落地奖励。
-- 中途可以改路。前半段走环路保住干鞋，再从玻璃亭旁切进草坪跳过最后两处积水。结算时显示路线，以及本次在哪一段赢回了时间。
-- 保留原版供玩家选择。改过人群与体力规则的赛道单独排名。
-
-### 最值得先做的重玩与分享
-
-**追自己的背影**　第二次起跑时，前方能看见上次最佳成绩的半透明背影。接近时淡出，不挡路也没有碰撞。过草坪中线或环路对应路段，只闪一次「比上次快 0.8 秒」。自己的回放默认只存本机，允许关闭或删除。用赛道里程进度比较，换路线也能看到差距。
-
-**和朋友约一局**　完赛后主动点「复制挑战」，例如「我从 Gerstein 跑到 Conv Hall 花了 34.35 秒。你能更快吗？」链接带同一局的规则编号和目标时间，朋友打开就能挑战。不需要添加好友、注册账号或公开昵称。复制链接与上榜分开。普通链接中的目标时间只作挑战提示，只有服务器核验通过的成绩才可进入校园榜。
-
-**今日课表**　多伦多时间每天零点更新一局，当天所有人看到相同的水坑、行人节奏和临时障碍。有时从 Conv Hall 反过来跑回 Gerstein，有时从 Knox 去 Medical Sciences。每日榜与经典榜独立，已经起跑的玩家按开局时的规则结算。上线前用自动路线测试保证每天至少两条可通行路线。
-
-### 让同学一看就想分享的校园小事
-
-| 想法 | 玩家会做什么 |
+| Action | Keyboard and mouse |
 | --- | --- |
-| 加拿大鹅带队过路 | 先听见叫声，远处看见一家鹅过路。可以提前绕，或等最后一只小鹅跟上。固定过路时刻，不会突然刷新在脚下。 |
-| 倒影里的捷径 | 树影下的小水坑容易看漏，压低视线能从反光看出两块积水之间的干地。手里地图会占视野，熟悉校园的人可以靠地标记路线。 |
-| 同学喊你名字 | 只在娱乐模式出现。快到终点时，有同学从侧面挥手。转头回应会解锁新的结算语音。 |
-| 雨伞接力 | 两人异步接力。第一位跑到玻璃亭交伞，朋友接后半程。看两段的总时间，谁也不用等对方上线。 |
-| 一天三节课 | 第一段赶课，第二段找教室，最后一段带着快没电的手机回图书馆。连续三节都准时才完成整天挑战。 |
-| 小小成就 | 全程干脚得「白鞋幸存者」，不用借过且准时得「社恐满分」，最后 0.1 秒跨进柱廊得「教授还没抬头」。英文版用 Dry Socks、Silent Sprint、Just in Time。 |
+| Move and look around | **WASD** to move, mouse to look |
+| Run or accelerate | **Shift** |
+| Jump on foot or brake in a vehicle | **Space** |
+| Interact | **E** when prompted, including the lift, bell or horn |
+| Get on or off a bike, enter or leave a car | **B** near a vehicle. Slow down and leave room to exit. |
+| Drive | **W** for throttle, **A / D** to steer, **S** to brake and then reverse |
+| Change the car radio station | **Q** for next, **Z** for previous |
+| Open the campus map or check the phone in After the Rain | **M** |
+| Read a nearby story | **I** in free roam |
+| Start or leave Goose Attack | **G** on the lawn in free roam. Use **E** to whistle during the game. |
+| Return to the lawn | **R** in free roam |
+| Hide or show the interface | **H** in free roam |
+| Switch between day and night | **N** |
+| Pause | **P** or **Esc** |
+| Toggle full screen | **F** |
 
-### 实作顺序
+On a touchscreen, move with the stick and swipe to look around. Hold the sprint button or tap it to keep running. Action buttons change with your surroundings. When driving, steer with the stick and use the brake button to stop. Pull back on the stick once stopped to reverse.
 
-1. 先试人流空档与环路连跑，保留经典榜。用路线耗时和几位同学的选路反馈判断有没有改善。
-2. 加个人最佳背影、分段差距和复制挑战链接。玩家第一局结束后就知道下一局可以追谁。
-3. 有人愿意反复挑战后，再做今日课表、加拿大鹅和接力。新玩法复用同一套校园，优先让已经熟悉的路口产生新选择。
+The pause menu offers **Auto**, **Smooth** and **High** graphics settings. Auto adjusts the rendering resolution if the frame rate stays low.
+
+## Timed races
+
+In the track selector, choose a course with the arrow keys or **1–3**, then press **Enter**. Each course has its own clock, personal records and campus leaderboard.
+
+| Course | Route | Approximate distance | Time limit |
+| --- | --- | ---: | ---: |
+| [After the Rain](https://augz.ai/uoft?lang=en&track=classic) | Gerstein Library to Convocation Hall | 168 m | 50 s |
+| [St. George Rush](https://augz.ai/uoft?lang=en&track=george) | Bahen Centre to Robarts Library | 552 m | 150 s |
+| [Finals Drive](https://augz.ai/uoft?lang=en&track=exam) | Jackman Institute to the Exam Centre | 2,013 m | 150 s |
+
+Distances follow the course centreline. Your actual distance depends on the path you take.
+
+- **After the Rain** lets you choose between the lawn and the ring road. Clearing a puddle and landing on dry ground restores stamina. Press **E** to ask people to move aside. Checking the phone leaves the clock running.
+- **St. George Rush** lets you choose your route to the finish line at Robarts. The arrow points to the finish. Each speed boost works once.
+- **Finals Drive** combines driving and running. Steer in the indicated direction as each turn approaches. Hold the brake in the orange drop-off zone to get out automatically, then run to the exam doors. The timer continues until you reach the entrance.
+
+In St. George Rush and while driving in Finals Drive, **R** resets your position at a cost of two seconds. See the [course notes](docs/after-rain.md) for details on the routes and simulation.
+
+## Scores and sharing
+
+On the hosted game, posting a time is optional. A published entry shows your nickname, distance and time. Removing it leaves your personal record intact. The offline build keeps personal times in the browser. The local development server has a separate leaderboard.
+
+A shared link can select a language with `lang`, a [map location](src/city/places.js) with `place`, a [race](src/tracks.js) with `track` or a lighting setting with `time=night`. For example, [Front Campus at night](https://augz.ai/uoft?lang=en&place=LAWN&time=night) opens in free roam. A valid place takes precedence over a track.
+
+The campus is a game reconstruction. Use official maps and signs for real-world directions and accessibility information.

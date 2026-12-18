@@ -1,19 +1,19 @@
 ---
-name: Game bug · 游戏问题
-about: Report a crash, a blocked path, a visual issue or poor performance. 反馈卡顿、碰撞和画面问题。
+name: Bug report
+about: Report a crash, blocked path, visual glitch or performance problem.
 ---
 
-### Where did it happen? · 出现问题的位置
+### Where did this happen?
 
-<!-- A game link, place code or race name. 游戏链接、地图编号或赛道名。 -->
+<!-- A game link, place code or track name helps us find the same spot. -->
 
-### Steps to reproduce · 如何复现
+### Steps to reproduce
 
 1.
 2.
 
-### Expected and actual results · 预期与实际表现
+### What did you expect, and what happened?
 
-### Device and browser · 设备与浏览器
+### Device and browser
 
-<!-- Include an optional screenshot. Hide names and private information. Never paste cookies, keys or account data. 请隐去个人信息。 -->
+<!-- Screenshots are welcome. Hide personal details and leave out cookies, credentials and private data. -->

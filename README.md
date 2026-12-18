@@ -8,7 +8,7 @@ UofTA is an unofficial 3D game set on the University of Toronto’s St. George c
 
 In free roam, you can walk, cycle or drive around campus by day or night. The searchable map includes 200 locations and short stories about campus history, student life and research. Timed races turn familiar streets and footpaths into courses, each with its own leaderboard.
 
-The [gameplay guide](GAMEPLAY.md), [campus modelling notes](CAMPUS.md) and [sources for campus stories](docs/field-guide.md) are in Chinese.
+[Gameplay and controls](GAMEPLAY.md) · [Campus modelling](CAMPUS.md) · [Campus stories and sources](docs/field-guide.md)
 
 ## Run locally
 

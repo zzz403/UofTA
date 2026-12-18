@@ -1,15 +1,15 @@
-### What changed and why? · 改动与原因
+### What changed and why?
 
-<!-- Mention the issue or map code if applicable. 可附地点编号或关联 Issue。 -->
+<!-- Link the relevant issue if there is one. -->
 
-### How to try it · 体验步骤
+### How to review
 
-<!-- Add a local link or path, controls and screenshots when useful. 可附地点、操作或前后对比图。 -->
+<!-- Describe how to see the change. A location, link or before-and-after screenshot can help. -->
 
-### Checks · 验证
+### Checks
 
-<!-- What did you test, and what still needs checking? 写出已验证和待验证的内容。 -->
+<!-- List the tests or manual checks you ran and any gaps in coverage. -->
 
-### New assets · 新素材
+### New assets
 
-<!-- If applicable, include the source, permission and required attribution. 没有新素材可以删掉这一节。 -->
+<!-- Include sources, permissions and attribution for new assets. Omit this section if it doesn't apply. -->

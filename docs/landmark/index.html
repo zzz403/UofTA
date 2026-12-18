@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>大草坪地下车库与白求恩铜像 · UofTA</title>
+<title>Front Campus gallery · UofTA</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--paper:#f7f5ed;--lime:#e6ff37;--muted:#bacbcf}
-body{background:#0b1d25;color:var(--paper);margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+body{background:#0b1d25;color:var(--paper);margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header,main,footer{max-width:1216px;width:93%;margin:auto}
 header{display:flex;align-items:center;gap:22px;padding:22px 0 14px}
-header:before{content:"";width:30px;height:32px;transform:skew(-24deg);background:repeating-linear-gradient(90deg,var(--lime) 0 7px,transparent 7px 11px);margin-left:7px}
+header:before{content:"";flex-shrink:0;width:30px;height:32px;transform:skew(-24deg);background:repeating-linear-gradient(90deg,var(--lime) 0 7px,transparent 7px 11px);margin-left:7px}
 header a{margin-left:auto;font-size:14px;white-space:nowrap}
 figcaption a:not(.enter){text-underline-offset:3px;border-bottom:1px solid #b9d4cf7a}
 h1,h2,p{margin:0}
@@ -38,56 +38,90 @@ hr{border:0;border-top:1px solid #54717a6b;margin:27px 0 20px}
 footer{padding-bottom:32px;color:var(--muted);font-size:13px}
 footer a{text-decoration:underline;text-underline-offset:.23em}
 @media(max-width:930px){.more{grid-template-columns:1fr 1fr}figcaption{display:block}.enter{margin-top:.6em}}
-@media(max-width:680px){header{padding-top:15px;gap:13px}header .enter{display:none}header:before{flex-shrink:0;width:19px;height:25px}small{font-size:10px}section{grid-template-columns:1fr;gap:20px}.more{gap:20px 11px}figcaption{display:flex;gap:8px}figcaption p{font-size:12px}h2{font-size:16px}.enter{font-size:12px;padding:5px 10px}}
+@media(max-width:680px){header{padding-top:15px;gap:13px}header .enter{display:none}header:before{flex-shrink:0;width:19px;height:25px}small{font-size:10px}section{grid-template-columns:1fr;gap:20px}.more{gap:20px 11px}figcaption{display:flex;gap:8px;flex-wrap:wrap}figcaption p{font-size:12px}h2{font-size:16px}.enter{font-size:12px;padding:5px 10px}}
+@media(max-width:400px){.more{grid-template-columns:1fr}}
 </style>
 <header>
-  <div><small>UofTA　/　ST. GEORGE　·　自由漫游实机预览</small><h1>大草坪地下车库与白求恩铜像</h1></div>
-  <a class="enter" href="../../index.html?lang=zh&amp;place=LAWN">从草坪出发</a>
+  <div>
+    <small>UofTA / ST. GEORGE</small>
+    <h1>Front Campus gallery</h1>
+  </div>
+  <a class="enter" href="../../index.html?lang=en&amp;place=LAWN">Open free roam</a>
 </header>
 <main>
-  <section aria-label="主要场景">
+  <p>These views come from the game. Select an image to enlarge it. The location links open the local build created by <code>npm run build:web</code>.</p>
+  <section aria-label="Campus views">
     <figure>
-      <video controls playsinline preload="metadata" poster="drive.jpg" aria-label="地库开到地面后再开回 P1 的完整游戏录像，无声" src="garage-drive.mp4"><a href="garage-drive.mp4">打开驾驶录像</a></video>
-      <figcaption><div><h2>从 P1 开上地面，再开回来</h2><p><a href="garage-drive.mp4">1 分 17 秒实机录像</a>　·　无声</p></div><a class="enter" href="../../index.html?lang=zh&amp;place=P1">去试车</a></figcaption>
+      <video controls playsinline preload="metadata" poster="drive.jpg" aria-label="Silent drive from the garage to the surface and back" src="garage-drive.mp4">
+        <a href="garage-drive.mp4">Watch the drive</a>
+      </video>
+      <figcaption>
+        <div><h2>From the garage to the lawn</h2><p><a href="garage-drive.mp4">Round trip by car</a> · 1 min 17 s · No audio</p></div>
+        <a class="enter" href="../../index.html?lang=en&amp;place=P1">Open P1</a>
+      </figcaption>
     </figure>
     <figure>
-      <a href="parking.jpg"><img src="parking.jpg" alt="P1 内的白色编号圆柱、充电位、吊灯和车辆"></a>
-      <figcaption><div><h2>Landmark 地下车库</h2><p>按 B 上车。驶入过道，朝北墙的 N 开，到出口右转。</p></div><a class="enter" href="../../index.html?lang=zh&amp;place=P1">进入 P1</a></figcaption>
+      <a href="parking.jpg"><img src="parking.jpg" alt="Numbered white columns, overhead lights, charging points and parked cars on the P1 deck"></a>
+      <figcaption>
+        <div><h2>Landmark Garage</h2><p>Parking bays and charging stations beneath Front Campus.</p></div>
+        <a class="enter" href="../../index.html?lang=en&amp;place=P1">Open P1</a>
+      </figcaption>
     </figure>
     <figure>
-      <a href="pavilion-night.jpg"><img src="pavilion-night.jpg" alt="雨后夜色中的玻璃亭和暖色檐灯"></a>
-      <figcaption><div><h2>东南玻璃亭</h2><p>进门直走下楼，靠右绕到电梯门前。</p></div><a class="enter" href="../../index.html?lang=zh&amp;place=PAV&amp;time=night">夜游 PAV</a></figcaption>
+      <a href="pavilion-night.jpg"><img src="pavilion-night.jpg" alt="Warm lights under the glass pavilion canopy reflected on wet paving at night"></a>
+      <figcaption>
+        <div><h2>Southeast pavilion</h2><p>The lift and stairs connect the lawn to the geoexchange gallery.</p></div>
+        <a class="enter" href="../../index.html?lang=en&amp;place=PAV&amp;time=night">Night view</a>
+      </figcaption>
     </figure>
     <figure>
-      <a href="bethune.jpg"><img src="bethune.jpg" alt="医学院步道上的白求恩铜像，听诊器垂在胸前，膝上放着笔记本"></a>
-      <figcaption><div><h2>白求恩铜像</h2><p>在医学院和 McMurrich 楼之间。按 I 看介绍。</p></div><a class="enter" href="../../index.html?lang=zh&amp;place=BETH">前往 BETH</a></figcaption>
+      <a href="bethune.jpg"><img src="bethune.jpg" alt="A seated bronze figure with a stethoscope and a notebook on his lap"></a>
+      <figcaption>
+        <div><h2>Norman Bethune statue</h2><p>Beside the path between Medical Sciences and McMurrich.</p></div>
+        <a class="enter" href="../../index.html?lang=en&amp;place=BETH">Open BETH</a>
+      </figcaption>
     </figure>
     <figure>
-      <a href="ramp.jpg"><img src="ramp.jpg" alt="坡道下方的多伦多大学门楣、限高杆和车道标志"></a>
-      <figcaption><div><h2>Hart House Circle 车行坡道</h2><p>可以沿坡道开进车库，也可以步行下去。</p></div><a class="enter" href="../../index.html?lang=zh&amp;place=RAMP">前往 RAMP</a></figcaption>
+      <a href="ramp.jpg"><img src="ramp.jpg" alt="University of Toronto sign and clearance bar above the entrance ramp"></a>
+      <figcaption>
+        <div><h2>Hart House Circle ramp</h2><p>The curved entrance to the underground deck.</p></div>
+        <a class="enter" href="../../index.html?lang=en&amp;place=RAMP">Open ramp</a>
+      </figcaption>
     </figure>
     <figure>
-      <a href="uphill.jpg"><img src="uphill.jpg" alt="在驾驶舱里沿坡道驶向地面"></a>
-      <figcaption><div><h2>沿右侧车道出库</h2><p>进弯后保持油门，松开转向即可循道。停稳后按 E 掉头。</p></div><a class="enter" href="../../index.html?lang=zh&amp;place=P1&amp;time=night">夜间试车</a></figcaption>
+      <a href="uphill.jpg"><img src="uphill.jpg" alt="View through the windscreen looking up the exit ramp"></a>
+      <figcaption>
+        <div><h2>Driver’s view</h2><p>The climb from P1 towards the street.</p></div>
+        <a class="enter" href="../../index.html?lang=en&amp;place=P1&amp;time=night">P1 at night</a>
+      </figcaption>
     </figure>
   </section>
   <hr>
-  <small>LANDMARK　/　入口与楼层</small>
-  <section class="more" aria-label="楼梯与展廊">
-    <figure><a href="northeast.jpg"><img src="northeast.jpg" alt="草坪旁的玻璃护栏和金属格栅"></a>
-      <figcaption><h2>东北楼梯的玻璃护栏</h2><a class="enter" href="../../index.html?lang=zh&amp;place=PNE">东北 PNE</a></figcaption></figure>
-    <figure><a href="steps.jpg"><img src="steps.jpg" alt="东南玻璃亭内部的两段楼梯"></a>
-      <figcaption><h2>两段楼梯与中间平台</h2><a class="enter" href="../../index.html?lang=zh&amp;place=PAV">日间 PAV</a></figcaption></figure>
-    <figure><a href="gallery.jpg"><img src="gallery.jpg" alt="蓝色地热展廊内的彩色管线观察窗与电梯"></a>
-      <figcaption><h2>地下展廊与电梯</h2><p>东南楼梯下楼右转，电梯在走廊尽头。</p></figcaption></figure>
-    <figure><a href="map.jpg"><img src="map.jpg" alt="显示楼梯、车位、坡道和电梯的游戏地图"></a>
-      <figcaption><h2>地下地图</h2><a class="enter" href="../../index.html?lang=zh&amp;place=PNW">西北 PNW</a> <a class="enter" href="../../index.html?lang=zh&amp;place=PSW">西南 PSW</a></figcaption></figure>
+  <small>ENTRANCES AND FLOOR PLAN</small>
+  <section class="more" aria-label="Stairs, gallery and floor plan">
+    <figure>
+      <a href="northeast.jpg"><img src="northeast.jpg" alt="Glass balustrade around the northeast stairwell at the edge of the lawn"></a>
+      <figcaption><h2>Northeast stairs</h2><a class="enter" href="../../index.html?lang=en&amp;place=PNE">Open PNE</a></figcaption>
+    </figure>
+    <figure>
+      <a href="steps.jpg"><img src="steps.jpg" alt="Two flights of stairs and a landing inside the southeast pavilion"></a>
+      <figcaption><h2>Pavilion stairs</h2><a class="enter" href="../../index.html?lang=en&amp;place=PAV">Day view</a></figcaption>
+    </figure>
+    <figure>
+      <a href="gallery.jpg"><img src="gallery.jpg" alt="Blue underground gallery with a lift and viewing windows onto coloured pipes"></a>
+      <figcaption><h2>Geoexchange gallery</h2><p>Between the southeast stairs and the lift.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="map.jpg"><img src="map.jpg" alt="In-game floor plan with parking bays, stairs, ramp and lift"></a>
+      <figcaption><h2>Parking deck map</h2>
+        <a class="enter" href="../../index.html?lang=en&amp;place=PNW">Northwest</a>
+        <a class="enter" href="../../index.html?lang=en&amp;place=PSW">Southwest</a>
+      </figcaption>
+    </figure>
   </section>
 </main>
 <footer>
   <hr>
-  <p>点照片看大图，点地点进入本地游戏。按 M 开地图，N 切换昼夜，H 隐藏界面。电梯门前按 E 换层。</p>
-  <p>驾驶时按 W 前进，A / D 转向，按住 S 倒车，空格刹车，B 上下车。手机点「上车」，推摇杆转向，向后拉倒车。街车也能进地库，出库后可开上草坪和广场。注意车宽和底盘离地间隙。</p>
-  <p>参照<a href="https://transportation.utoronto.ca/landmark-hart-house-circle/">校方地图</a>、<a href="https://defygravitycampaign.utoronto.ca/news-and-stories/landmark-project-realizes-a-bold-new-vision-for-one-of-u-of-ts-most-iconic-spaces-2/">车库实拍</a>与<a href="https://temertymedicine.utoronto.ca/news/u-t-medicine-remembers-norman-bethune">医学院揭幕照</a>建模。室内尺寸、柱网和雕像细节经过简化。请勿用于现实导航。</p>
+  <p>Model references include the <a href="https://transportation.utoronto.ca/landmark-hart-house-circle/">university parking map</a>, <a href="https://defygravitycampaign.utoronto.ca/news-and-stories/landmark-project-realizes-a-bold-new-vision-for-one-of-u-of-ts-most-iconic-spaces-2/">Landmark project photographs</a> and the <a href="https://temertymedicine.utoronto.ca/news/u-t-medicine-remembers-norman-bethune">statue unveiling</a>. Dimensions and details are approximate. Use official maps for real-world directions.</p>
 </footer>
 </html>
