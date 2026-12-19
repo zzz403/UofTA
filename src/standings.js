@@ -1,5 +1,5 @@
 // Anonymous, opt-in public results and a completely independent local history.
-import { limit, bytesPerFrame } from './race.js'
+import { bytesPerFrame } from './race.js'
 import { classic, tracks, trackById } from './tracks.js'
 import { t, read, store } from './language.js'
 import { pageSize, runnerName } from './identity.js'
@@ -9,15 +9,8 @@ const hosted =
   !document.querySelector('meta[name="classdash-personal"]')
 let boardTrack = classic
 const seconds = (ticks, track = boardTrack) => (ticks / track.rate).toFixed(2)
-const recordKey = (track) => (track === classic ? 'records' : 'records.' + track.version)
-const oldBest = () => {
-  try {
-    const n = Number(localStorage.getItem('front-campus.gerstein.v1'))
-    return n >= 25 && n <= limit ? n : 0
-  } catch {
-    return 0
-  }
-}
+// Keep pre-shortcut personal records intact under their original keys.
+const recordKey = track => 'records.' + track.version
 const historyByTrack = new Map()
 function historyOf(track) {
   if (historyByTrack.has(track)) return historyByTrack.get(track)
@@ -43,11 +36,7 @@ function historyOf(track) {
 }
 export function bestTime(track) {
   const best = historyOf(track)[0]?.ticks
-  const seconds = Math.min(
-    track === classic ? oldBest() || Infinity : Infinity,
-    best ? best / track.rate : Infinity,
-  )
-  return Number.isFinite(seconds) ? seconds : 0
+  return best ? best / track.rate : 0
 }
 let persisted = true,
   attempt = null,
@@ -358,12 +347,12 @@ export function closeBoard() {
   if(back) back(boardTrack)
   else $('leaderboard').focus({ preventScroll: true })
 }
-export function standingsUI(mode) {
-  $('share').hidden = mode !== 'win'
-  $('leaderboard').hidden = mode === 'pause'
+export function standingsUI(mode, practice=false) {
+  $('share').hidden = practice || mode !== 'win'
+  $('leaderboard').hidden = practice || mode === 'pause'
   $('language').hidden = false
   $('menu').classList.toggle('result', mode === 'late' || mode === 'win')
-  if (mode === 'win') paintShare()
+  if (mode === 'win' && !practice) paintShare()
   if (!board.hidden) {
     $('menu').hidden = true
     paintBoard()

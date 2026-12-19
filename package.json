@@ -11,7 +11,7 @@
     "build:trials": "node tools/trials.mjs && node tools/bundles.mjs",
     "build:web": "node build.mjs && node tools/publish.mjs",
     "check:campus": "CAMPUS_ALL_ROUTES=1 node --test --test-name-pattern=George test/scene.test.mjs",
-    "dev": "npm run build:web && npm start"
+    "dev": "npm run build:web && node tools/publish.mjs --dev && node server/main.mjs --dev"
   },
   "dependencies": {
     "esbuild": "^0.25.12",

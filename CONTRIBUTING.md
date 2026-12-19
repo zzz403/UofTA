@@ -13,6 +13,12 @@ npm run dev
 
 Open [the local game](http://127.0.0.1:4179/uoft?lang=en). The server builds once at startup. After editing, stop it with Ctrl+C and rerun `npm run dev`. The local leaderboard uses SQLite in `data/` and needs no external service or credentials.
 
+### Local practice
+
+`npm run dev` serves a separate build from `.cache/dev/` on the loopback interface. Select **After the Rain** and enable **Practice**, or use the [practice link](http://127.0.0.1:4179/uoft?lang=en&track=classic&practice=1). Press **V** for triple speed and **R** to restart. Practice has unlimited time and stamina and saves no scores.
+
+For a release preview, run `npm run build:web` and then `npm start`. The release in `dist/` and the standalone `index.html` exclude the practice controls, even on localhost. The practice query parameter only preselects the checkbox in local development.
+
 ## Find the relevant code
 
 | Area | Starting points | What to check |

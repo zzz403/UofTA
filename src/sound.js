@@ -215,6 +215,10 @@ function wake() {
   }
 }
 function quiet() {
+  if (voice) {
+    voice.stop()
+    voice = null
+  }
   clearTimeout(retryTimer)
   stopTrack()
   foreground(null)
@@ -298,6 +302,28 @@ export function toggleMusic() {
   }
   report()
 }
+let voice
+const voices = new Map()
+export function playVoice(key, sampleRate, synthesize) {
+  if (!enabled || !ready() || document.hidden) return
+  if (!voices.has(key)) {
+    const data = synthesize()
+    const buffer = ctx.createBuffer(1, data.length, sampleRate)
+    buffer.copyToChannel(data, 0)
+    voices.set(key, buffer)
+  }
+  voice?.stop()
+  const source = ctx.createBufferSource()
+  source.buffer = voices.get(key)
+  source.connect(out)
+  source.onended = () => {
+    source.disconnect()
+    if (voice === source) voice = null
+  }
+  voice = source
+  source.start()
+}
+
 export function play(freq, dur, gain, delay = 0, bend = freq, kind = 'sine') {
   if (!enabled || !ready() || document.hidden) return
   let t = ctx.currentTime + delay,

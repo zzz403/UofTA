@@ -1,6 +1,12 @@
 // Compile pedestrian circuits and dry picnic sites once, independent of display frame rate.
 import { T, V, pi, tau, rand } from '../src/kit.js'
 import { pools, flooded } from '../src/weather.js'
+import { pads, showPad, rimRadius } from '../src/trampoline.js'
+const beds = [...pads, showPad]
+// Include the vinyl rim, a walking stride, the two-abreast lane offset,
+// a full "excuse me" sidestep and separation from the runner.
+const clearance = rimRadius + .14 + .7 + .535 + 1.49 + .445 + .1
+const clearOfBeds = (x,z) => beds.every(([a,b]) => (x-a)**2 + (z-b)**2 >= clearance**2)
 function dry(x, z, r) {
   return !pools.some((p) => Math.hypot(x - p.x, z - p.z) < Math.max(p.r, p.r * p.s) * 1.24 + r)
 }
@@ -9,7 +15,7 @@ function clearing(x, z, r) {
     const angle = j * 2.39996,
       a = x + Math.sqrt(j) * 0.59 * Math.cos(angle),
       b = z + Math.sqrt(j) * 0.59 * Math.sin(angle)
-    if (dry(a, b, r) && Math.abs(0.865 * a + b - 45) > 5.2 && Math.hypot(a, b) < 62 && Math.hypot(a, b) > 8.5)
+    if (clearOfBeds(a,b) && dry(a, b, r) && Math.abs(0.865 * a + b - 45) > 5.2 && Math.hypot(a, b) < 62 && Math.hypot(a, b) > 8.5)
       return [a, b]
   }
 }
@@ -34,7 +40,7 @@ function circuit(x, z, angle) {
       true,
     )
     const pts = path.getPoints(190)
-    if (pts.every((p) => Math.hypot(p.x, p.z) < 61 && Math.hypot(p.x, p.z) > 6 && dry(p.x, p.z, 0.68)))
+    if (pts.every((p) => clearOfBeds(p.x,p.z) && Math.hypot(p.x, p.z) < 61 && Math.hypot(p.x, p.z) > 6 && dry(p.x, p.z, 0.68)))
       return path
   }
 }
@@ -46,7 +52,7 @@ function crossing(start, end) {
   let costs = new Float32Array(cols * cols).fill(Infinity)
   for (let x = -61; x <= 61; x++)
     for (let z = -61; z <= 61; z++) {
-      if (Math.hypot(x, z) >= 61 || Math.hypot(x, z) < 7) continue
+      if (Math.hypot(x, z) >= 61 || Math.hypot(x, z) < 7 || !clearOfBeds(x,z)) continue
       let d = Infinity
       for (const p of pools) {
         if (Math.abs(x - p.x) > 10 || Math.abs(z - p.z) > 10) continue
@@ -192,7 +198,7 @@ function lawnLife(people, rugs) {
   }
   for (let [cx, cz, rot, n] of [
     [4, -38, 0.13, 2],
-    [-31, -14, -0.91, 1],
+    [-21, -17, -0.91, 1],
     [19, 12, 0.25, 2],
     [-24, 29, 1.21, 1],
     [39, -12, -0.28, 1],

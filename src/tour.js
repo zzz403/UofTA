@@ -1,7 +1,13 @@
+import { HUG, LAND, windup, nearHelper } from './ring-road.js'
+import { MOUNT, TOUCHDOWN, flight, bedHeight } from './trampoline.js'
+import { turnInAir } from './ring-effects.js'
+import { padEffects } from './pad-effects.js'
+import { ringFeedback, ringView } from './ring-view.js'
 import { classic,trackById } from './tracks.js'
 import { createTrial, advanceTrial, BOARD, USE } from './trials.js'
 import { countInTicks, guide } from './course-guide.js'
 import { coursePicker } from './selector.js'
+import { onLoopback } from './practice.js'
 import { nightScene,night } from './night.js'
 import { budget,paint } from './loading.js'
 import { revealDetails } from './visibility.js'
@@ -15,6 +21,7 @@ import { bindMovement, bindTap, guardPlaySurface, bindAction, gasAxis } from './
 import { startAttempt, finishAttempt, standingsUI, closeBoard } from './standings.js'
 import {
   createRace,
+  bytesPerFrame,
   advanceRace,
   record,
   height,
@@ -88,7 +95,7 @@ const mobile = matchMedia('(pointer:coarse)').matches
 const camera = new T.PerspectiveCamera(45, 1, 0.099, 5700)
 camera.layers.enable(1)
 let city, explorer, life, assembling = false
-let draw,details,
+let draw,details,showRing,
   x,
   z,
   yaw,
@@ -114,6 +121,7 @@ function teleport(place) {
 }
 function toggleMap() {
   if (mode === 'run') {
+    if (race.toss || race.bounce) return
     phoneUp = !phoneUp
     comics.clear()
     if (phoneUp) comics.play('think', 1.86, language)
@@ -172,7 +180,7 @@ let drag = null, lastLook = -Infinity, carLook=0
 document.addEventListener('keyup', (e) => keys.delete(e.code))
 
 function look(a, b) {
-  if (!a && !b) return
+  if ((!a && !b) || (mode === 'run' && (race.toss || race.bounce))) return
   lastLook = performance.now()
   if(life?.vehicle?.motor && (mode==='trial'||mode==='roam')){
     carLook=clamp(carLook+a,-1.58,1.58)
@@ -241,10 +249,11 @@ function resetStride(){
   strideJump.reset()
   travel.reset()
 }
+const padFx=padEffects($('hud'))
 const stillCamera=matchMedia('(prefers-reduced-motion:reduce)')
-function chooseRace(track){
+function chooseRace(track,practice=false){
   currentTrack=track
-  return begin(track===classic?'run':'trial')
+  return begin(track===classic?'run':'trial',false,null,practice)
 }
 const picker=coursePicker(chooseRace)
 const playing = () => active() && !atlas.open
@@ -353,7 +362,7 @@ function showMenu(heading, accent, label, text, go, alt, extra) {
     $('nextTry').hidden = true
     $('menu').classList.remove('late')
   }
-  standingsUI(mode)
+  standingsUI(mode,race?.practice)
 }
 function title() {
   resetStride()
@@ -441,9 +450,10 @@ function prepareExit() {
     camera.updateProjectionMatrix()
   }
 }
-async function begin(as,continuing=false,landing) {
+async function begin(as,continuing=false,landing,requestPractice=!!race?.practice) {
   if(assembling)return
   const run=as==='run', trial=as==='trial',district=!run
+  const practice=__LOCAL_DEV__ && run && requestPractice && onLoopback()
   const selected=trial?currentTrack:null
   const arrive=district&&(!city||city.track!==selected)
   if(!continuing&&run)currentTrack=classic
@@ -498,8 +508,8 @@ async function begin(as,continuing=false,landing) {
       home()
       yaw=-1.697
       pitch=-.097
-      race=createRace()
-      tape=startAttempt()
+      race=createRace({practice})
+      tape=practice ? new Uint8Array(bytesPerFrame) : startAttempt()
     }else if(trial){
       race=createTrial(selected)
       tape=startAttempt(selected)
@@ -512,7 +522,7 @@ async function begin(as,continuing=false,landing) {
     }
     splatter.reset()
     stamina=1
-    timer=trial?selected.seconds:limit
+    timer=trial?selected.seconds:run?race.timer:limit
     readyTicks=trial?countInTicks(selected):0
     previousPose=null
     resetStride()
@@ -524,6 +534,7 @@ async function begin(as,continuing=false,landing) {
       t('车旁按 B 上车 · 北侧出口通往地面','Press B beside a car · Drive out at the north end'),3.1,true)
     else if(!run&&landing?.id==='PAV')flash(t('进门直走下楼，靠右绕到电梯门前','Stairs straight ahead · Keep right for the lift'),3.1,true)
     else if(!run&&landing?.id==='RAMP')flash(t('沿坡道进入 P1，走到车旁可以上车','Follow the ramp into P1 to find a car'),3.1,true)
+    else if (__LOCAL_DEV__ && practice) flash(t('时间和体力无限 · 不计成绩','Unlimited time & stamina · Unranked'),2.5,true)
     else flash(run?t('雨刚停，赶到大会堂柱廊！','Beat the bell. Reach the colonnade!'):
       mobile?t('点地图找教学楼，靠近路边车辆可上车','Tap Map for buildings. Walk up to a vehicle to ride.'):
       t('M 地图 · 走到车旁按 B 上车 · N 夜景','M map · B beside a vehicle · N night mode'),3.1,true)
@@ -540,6 +551,12 @@ async function begin(as,continuing=false,landing) {
   $('roam').hidden=run||trial
   $('lift').hidden=true
   $('sprint').textContent=run||trial?t('冲刺','Sprint'):t('跑步','Run')
+  if (__LOCAL_DEV__ && onLoopback()) {
+    $('turbo').hidden=!race?.practice
+    if (race?.practice) paintTurbo()
+    $('clock').querySelector('small span').textContent=race?.practice
+      ? t('测试 · 已用时','Practice · Elapsed') : t('距上课还有','Class starts in')
+  }
   $('hud').classList.toggle('classic-race', run)
   $('hints').innerHTML=controls(run)
   $('hints').classList.toggle('hideable',!run)
@@ -564,7 +581,7 @@ function end(won) {
   mode = won ? 'win' : 'late'
   release()
   endAudio()
-  if (won) result = finishAttempt(race)
+  if (won && !race.practice) result = finishAttempt(race)
   menuText()
   $('headline').focus({preventScroll:true})
   fx(mode)
@@ -606,8 +623,10 @@ function menuText() {
       showMenu(
         'TIME',
         'OUT',
+        __LOCAL_DEV__ && race.practice ? t('测试模式 · 已用 '+timer.toFixed(1)+' 秒','Practice · '+timer.toFixed(1)+' s elapsed') :
         t('已暂停　·　还剩 ' + timer.toFixed(1) + ' 秒', 'Paused  ·  ' + timer.toFixed(1) + ' s left'),
-        mobile
+        __LOCAL_DEV__ && race.practice ? t('无限时间和体力，测试成绩不会上榜。\n点左上角超速或按 V 切换 3 倍跑速。按 R 重来。',
+          'Unlimited time and stamina. Unranked.\nTap Turbo or press V for 3× speed. Press R to restart.') : mobile
           ? t(
               '左手推摇杆，右手滑动环顾。\n按住「冲刺」加速，轻点切换持续冲刺。\n跳过水坑，点「借过」穿过人群。',
               'Move with the stick and swipe to look.\nHold Sprint to run or tap to toggle.\nJump puddles and tap “Excuse me” in crowds.',
@@ -631,7 +650,7 @@ function menuText() {
       )
   } else if (mode === 'win' || mode === 'late') {
     const won = mode === 'win'
-    showMenu(won ? 'ON' : 'TOO',won ? 'TIME' : 'LATE',t(...currentTrack.name),'',
+    showMenu(race.practice ? 'TEST' : won ? 'ON' : 'TOO',race.practice ? 'RUN' : won ? 'TIME' : 'LATE',t(...currentTrack.name),'',
       currentTrack.exam?t('重新出发','Drive again'):t('再跑一次','Race again'),menu,t('换赛道','Change track'))
     const left=race.track?guide(race).remaining:Math.round(Math.hypot(x-finish[0],z-finish[1]))
     showResult(race,won?result:null,left)
@@ -645,7 +664,7 @@ languages(() => {
 function primary() {
   if (mode === 'pause') begin(pausedMode, true)
   else if(mode==='title')picker.open(currentTrack)
-  else if (!active()) chooseRace(currentTrack)
+  else if (!active()) chooseRace(currentTrack,!!race?.practice)
 }
 $('go').onclick = primary
 $('alt').onclick = () =>
@@ -677,7 +696,23 @@ function excuse() {
   if (runningOnFoot()) pendingActions |= CALL
 }
 bindAction($('jump'), jump)
+bindAction($('pad-meter'), jump)
 bindAction($('excuse'), excuse)
+bindAction($('ring-action'), () => {
+  if (mode === 'run' && nearHelper(race)) excuse()
+})
+function paintTurbo() {
+  const button=$('turbo')
+  button.textContent=(mobile?'':'V · ')+t('超速','Turbo')+(race.turbo?' ×3':' ×1')
+  button.setAttribute('aria-pressed',String(race.turbo))
+}
+function toggleTurbo() {
+  if (mode!=='run' || !race.practice) return
+  race.turbo=!race.turbo
+  paintTurbo()
+  view.focus()
+}
+if (__LOCAL_DEV__ && onLoopback()) bindTap($('turbo'),toggleTurbo)
 document.addEventListener('keydown', (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || picker.visible) return
   const k = e.code
@@ -716,6 +751,10 @@ document.addEventListener('keydown', (e) => {
   if((mode==='roam'||mode==='trial')&&(k==='KeyQ'||k==='KeyZ')&&life.tune(k==='KeyZ')){e.preventDefault();dirty=true;return}
   if(k==='KeyE'&&canLift()){e.preventDefault();useLift();return}
   if (mode==='roam'&&life.input(k)){e.preventDefault();dirty=true;return}
+  if (__LOCAL_DEV__ && mode==='run' && race.practice) {
+    if (k==='KeyV') return toggleTurbo()
+    if (k==='KeyR') return begin('run')
+  }
   if (k === 'KeyR' && mode==='trial')resetGate()
   else if (k === 'KeyE' && mode==='trial'&&race.vehicle)bell()
   else if(k==='KeyB'&&mode==='trial')useVehicle()
@@ -752,7 +791,7 @@ function hud() {
     return
   }
   clock.textContent = timer.toFixed(1)
-  clock.style.color = timer <= 7 ? '#ff9868' : ''
+  clock.style.color = !race.practice && timer <= 7 ? '#ff9868' : ''
   $('status').lastElementChild.textContent =
     soak > 0
       ? t('鞋子湿了　减速中', 'Wet shoes · Slowed')
@@ -766,6 +805,10 @@ function hud() {
   $('callHint').lastElementChild.textContent =
     t('借过', 'Excuse me') + (cool > 0 ? '  ' + cool.toFixed(1) + ' s' : '')
   $('excuse').textContent = cool > 0 ? cool.toFixed(1) : t('借过', 'Excuse me')
+  if (game) $('callHint').hidden = $('excuse').hidden = !!(race.toss || race.bounce)
+  if (game && nearHelper(race)) {
+    $('callHint').lastElementChild.textContent = $('excuse').textContent = t('搭话', 'Talk')
+  }
   $('wet').style.opacity = clamp(soak * 1.3, 0, 1)
   $('notice').hidden = phoneUp
   if(!game)return
@@ -781,7 +824,7 @@ function hud() {
       ? clamp(aim.x, -0.84, 0.84)
       : Math.sign(Math.sin(delta)) * 0.84
   const uy = visible ? aim.y : Math.abs(ux) > 0.81 ? 0.135 : clamp(aim.y, -0.52, 0.56)
-  mark.hidden = phoneUp
+  mark.hidden = phoneUp || !!race.toss || !!race.bounce || nearHelper(race)
   mark.style.left = clamp((0.5 + ux * 0.5) * innerWidth, 68, innerWidth - 68) + 'px'
   mark.style.top = clamp((0.5 - uy * 0.5) * innerHeight, 90, innerHeight * 0.78) + 'px'
   mark.firstElementChild.textContent =
@@ -859,12 +902,38 @@ function update(dt) {
   notice -= dt
   comics.step(dt)
   if (run) {
+    previousPose=race.bounce ? {x,z,eye,yaw,pitch,phase,bob,elapsed} : null
     const flags = pendingActions | (phoneUp ? PHONE : 0) | (wants ? DASH : 0)
     pendingActions = 0
-    record(tape, race.tick, yaw, r, f, flags)
+    record(tape, race.practice ? 0 : race.tick, yaw, r, f, flags)
     advanceRace(race, tape)
+    if (race.events & (HUG | MOUNT)) {
+      resetStride()
+      comics.clear()
+      phoneUp = false
+    }
+    if (race.bounce || (race.events & TOUCHDOWN)) {
+      yaw = race.yaw
+      const b = race.bounce
+      const u = flight(b)
+      // Keep the fabric in view while bouncing. Follow the landing bed on
+      // descent, leaving the timing display steady in screen space.
+      const push = b?.target ? clamp((b.age-b.release+14)/30,0,1) : 0
+      const tilt = !b || stillCamera.matches ? 0 :
+        (.53+.07*(race.air-bedHeight))*(1-push)**2 +
+        .35*Math.sin(Math.PI*u)+(b.target?.chain ? .53*u**3 : 0)
+      pitch += (-.095-tilt-pitch)*.13
+    } else if (race.toss || (race.events & LAND)) {
+      yaw = race.yaw
+      const f = race.toss
+      const u = f ? Math.max(0, (f.age-windup)/f.ticks) : 0
+      const tilt = stillCamera.matches ? 0 : .39*Math.sin(Math.PI*u)
+      pitch += (-.095-tilt-pitch)*.18
+    }
     ;({ x, z, timer, elapsed, stamina, soak, cool, call, air, speed, phase, isDash, winded } = race)
     feedback(race.events)
+    ringFeedback(race,flash)
+    padFx.step(race)
   } else if(mode==='trial'){
     if(readyTicks>0){
       readyTicks--
@@ -941,7 +1010,7 @@ function update(dt) {
     }
   }
   const riding=!run&&life.vehicle
-  if (!riding && !air && !(mode === 'trial' && (race?.events & BOARD))) travel.track(x-startX,z-startZ,yaw,dt)
+  if (!riding && !air && !race?.toss && !race?.bounce && !(mode === 'trial' && (race?.events & BOARD))) travel.track(x-startX,z-startZ,yaw,dt)
   if(riding?.motor){
     carLook*=Math.exp(-dt*3.86)
     pitch+=(-.028-pitch)*(1-Math.exp(-dt*2.4))
@@ -951,6 +1020,8 @@ function update(dt) {
   const ground=riding?.freeDrive?riding.car.height:floor
   gait += ((riding?.motor?1.256:riding?1.53:1.65) + ground - gait) * (1 - Math.exp(-dt * 19))
   eye = gait + air + bob
+  if (run && stillCamera.matches && race.bounce && !flight(race.bounce))
+    eye = gait + bedHeight
   if (racing() && race.state !== 'run') end(race.state === 'win')
 }
 function render(dt) {
@@ -958,7 +1029,7 @@ function render(dt) {
     trial=!!race?.track,
     game=!trial && mode!=='roam' && !(mode==='pause'&&pausedMode==='roam')
   const riding=!game&&life.vehicle
-  const prev=mode==='trial'?previousPose:null
+  const prev=mode==='trial'||(mode==='run' && race.bounce)?previousPose:null
   const mix=prev?clamp(1-carry,0,1):0
   // Position, road bearing, wheel and body roll come from the same two
   // physics ticks. Never write a render-time value back into the replay.
@@ -976,7 +1047,8 @@ function render(dt) {
     (camera.aspect < 1 ? 76 : title ? 54 : riding?.motor ? 64+Math.min(6,Math.abs(pose.v)*.294) : riding ? 55 + Math.min(5,speed*.46) : mode === 'roam' ? 50 : 62) + (!title && (game||trial) && isDash ? 3.2 : 0)+(race?.boost>0?3.93:0)
   camera.fov += (target - camera.fov) * (1 - Math.exp(-dt * 7))
   camera.updateProjectionMatrix()
-  const viewYaw=prev&&riding?.motor?yaw+Math.atan2(Math.sin(prev.yaw-yaw),Math.cos(prev.yaw-yaw))*mix:yaw
+  const spin = turnInAir(race?.toss, stillCamera.matches)
+  const viewYaw=prev&&(riding?.motor||race.bounce)?yaw+Math.atan2(Math.sin(prev.yaw-yaw),Math.cos(prev.yaw-yaw))*mix:yaw+spin
   const viewPhase=prev?phase+(prev.phase-phase)*mix:phase
   const viewTime=prev?elapsed+(prev.elapsed-elapsed)*mix:elapsed
   const viewBob=prev?bob+(prev.bob-bob)*mix:bob
@@ -991,7 +1063,8 @@ function render(dt) {
   const reverse=riding?.rear
   const lookRight=reverse?Math.PI:intro?1.535*ease:riding?.motor?carLook+preview:0
   const settle=!game&&!trial&&riding?.motor?life.settle:0
-  const pitchNow=reverse?-.31:intro?-.028+.159*ease:pitch-.117*settle*settle+.018*Math.sin(settle*Math.PI*2)*settle
+  const viewPitch=prev?.pitch!=null ? pitch+(prev.pitch-pitch)*mix : pitch
+  const pitchNow=reverse?-.31:intro?-.028+.159*ease:viewPitch-.117*settle*settle+.018*Math.sin(settle*Math.PI*2)*settle
   const incline=riding?.grade||0
   if(prev)camera.position.set(x+(prev.x-x)*mix,eye+(prev.eye-eye)*mix,z+(prev.z-z)*mix)
   else camera.position.set(x, eye, z)
@@ -1006,6 +1079,8 @@ function render(dt) {
     riding?(riding.bank||0)*Math.cos(lookRight)-pose.lean*.41-.021*settle:(game||trial) && !title ? 0.005 * Math.sin(viewPhase) * Math.min(speed / 4, 1) : 0,
     'YXZ',
   )
+  padFx.draw(game && !title ? race : null,camera,mix,stillCamera.matches)
+  showRing(game && !title ? race : null, phoneUp, mix)
   const shot=!game&&!trial&&life.boarding
   if(shot)shot.camera(camera)
   const sheltered = !game && city.update(x,z,-camera.rotation.y,camera.aspect,camera.rotation.x,fidelity.economy,eye,camera.fov)
@@ -1015,7 +1090,7 @@ function render(dt) {
     evening.refresh(x,z,game?null:city)
     details.update(x,z,!game,fidelity.economy,eye,camera)
     const visitors=game||trial?null:city.people(x,z,yaw,elapsed,camera.aspect,riding?.ring||0)
-    crowd.frame(dt,x,z,yaw,call,(game||trial)&&!title&&!riding,game?height(x,z):trial?city.nav.groundY(x,z):0,game||trial,(game||trial)?race:null,visitors)
+    crowd.frame(dt,x,z,viewYaw,call,(game||trial)&&!title&&!riding,game?height(x,z):trial?city.nav.groundY(x,z):0,game||trial,(game||trial)?race:null,visitors)
     crowd.silhouettes(renderer, x, z)
   }
   splatter.tick(dt)
@@ -1037,7 +1112,7 @@ function render(dt) {
   } else draw(fidelity.reduced)
   if(riding&&!reverse)life.rider(camera.aspect,viewYaw,pitchNow,time,lookRight,pose)
   else if (game || trial || leap || pitch < -0.52)
-    body({ title, phone: phoneUp, phase:viewPhase, speed, dt, x, z, yaw, t: timer, pitch,
+    body({ title, phone: phoneUp, phase:viewPhase, speed, dt, x, z, yaw:viewYaw, t: timer, pitch,
       jump:leap, wet:clamp(soak/1.57,0,1), travel, bob:viewBob, time, game:game||trial, call })
   if(!game&&!trial&&!riding&&!leap)life.held(camera.aspect,viewYaw,viewPhase,speed,time)
   const striding = !riding && (!!leap || pitch < -0.66)
@@ -1137,6 +1212,7 @@ async function init() {
   rain = rainLight(renderer, camera, mobile,details.secondary)
   draw = makePass(renderer, camera, mobile)
   body = avatar(renderer)
+  showRing = ringView(scene)
   evening=nightScene(scene,mats,mobile)
   dayNight(requestedNight)
   title()

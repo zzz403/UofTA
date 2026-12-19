@@ -39,7 +39,7 @@ test('the picker, race settings and score IDs agree on the three events', () => 
     ['classic', 'george', 'exam'],
   )
   for (const id of ['goose', 'leaves', 'arch', 'vic']) assert.equal(trackById(id), undefined)
-  assert.equal(tracks[0].version, 'rain-1-2f189389ea55')
+  assert.equal(tracks[0].version, 'rain-3-5f75915d4d97')
   assert.deepEqual(tracks.map((t) => t.version), [tracks[0].version, 'sg2-george', 'sg3-exam'])
   assert.equal(new Set(tracks.map((t) => t.version)).size, tracks.length)
   assert.equal(trackById('george').gates.length, 1)

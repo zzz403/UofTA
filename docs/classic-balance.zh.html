@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雨后赶课 · 三条路线平衡报告 | UofTA</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#11293b;--soft:#476073;--blue:#166b8d;--gold:#b55b18;--line:#d8e1e5}
+body{margin:0;background:#fafaf6;color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(990px,91%);margin:auto}
+header,.lab{background:#102636;color:#fcfcf4}header>div{padding:42px 0 36px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;letter-spacing:1px}
+strong{font-weight:780}header strong,.lab strong{color:#e5ff27}
+h1,h2,h3,p{margin:0 0 .8em}
+h1{font-size:clamp(32px,5.2vw,60px);letter-spacing:-.04em;line-height:1.16;margin:30px 0 14px}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.4;letter-spacing:-.03em}
+h3{font-size:19px;margin-top:22px}
+a{color:var(--blue);text-underline-offset:3px}header p{max-width:780px;color:#d7e3eb}
+section{padding:36px 0 28px;border-bottom:1px solid #cddade}
+.tag{display:inline-block;color:var(--blue);font:700 13px/1.5 ui-monospace,monospace;letter-spacing:.1em;margin-bottom:10px}
+.kpis,.two{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.kpis{border-top:1px solid #ffffff3d;padding-top:20px;margin-top:24px}
+.kpis b{display:block;color:#e5ff27;font-size:clamp(23px,4vw,42px);line-height:1.25}
+.kpis span{font-size:14px}.two{grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:15px 0 22px;white-space:nowrap}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th{background:#e8eef0;color:#344f62}th:first-child,td:first-child{text-align:left}
+tr.focus td{font-weight:740;background:#e9f5dd}tr.warn td{color:#9c3f08}
+.subtle,figcaption,footer{font-size:14px;color:var(--soft)}
+figure{margin:12px 0}svg{display:block;width:100%}
+.note{background:#edf3f5;padding:15px 19px;border-left:4px solid #327a98;margin:18px 0}
+.scroll{overflow-x:auto}
+code{font: .92em ui-monospace,monospace;overflow-wrap:anywhere}
+.lab{padding:24px;border-radius:14px;margin:20px 0}
+.lab .top{font-size:16px;letter-spacing:0}
+input{width:100%;accent-color:#dafa39;margin:20px 0;cursor:pointer}
+.lab .kpis{margin:0;padding-top:16px}
+ol{padding-left:1.3em}li{margin:9px 0}
+footer{padding:32px 0 50px}
+@media(max-width:680px){.two{grid-template-columns:1fr;gap:8px}.kpis{gap:8px}.kpis span{font-size:12px}.lab{padding:14px}th,td{font-size:13px;padding:7px}section{padding:24px 0}header>div{padding:24px 0}}
+@media print{body{background:white;font-size:10.5pt}main,header>div{width:100%}header,.lab{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{padding:14pt 0}.scroll{overflow:visible}table,figure,.lab,.note,tr{break-inside:avoid}h2,h3{break-after:avoid}td,th{padding:3pt 7pt;font-size:9pt}.lab input{display:none}}
+</style>
+<header><div>
+<div class="top"><strong>UofTA　 /　 CLASSIC　01</strong><span>本地平衡评估　·　2026.12.19　·　rain-3</span></div>
+<h1>雨后赶课，哪条路值得走？</h1>
+<p>中路靠跳水坑和穿人群，左路靠记住两枚金币的位置，右路靠连续两次校准。<strong>建议暂时保留三个落点方案，优先验证左路熟练后是否太稳。</strong> 双完美的奖励约为一秒，第一跳出错后仍有很强的补救空间。</p>
+<div class="kpis"><div><b>30.82 s</b><span>中路 · 单次调优参照</span></div><div><b>30.82 s</b><span>左路 · 双币切线中位数</span></div><div><b>29.80 s</b><span>右路 · 双完美中位数</span></div></div>
+</div></header>
+<main>
+<section>
+<div class="tag">01　/　参考成绩</div>
+<h2>29 秒以下单列，30 秒是高分目标</h2>
+<p>本地 SQLite 成绩表为空。读取<a href="https://augz.ai/uoft/api/leaderboard?page=0">线上经典赛公开榜</a>的第 0 至 17 页，共 87 条自愿提交的个人最佳。按你的观察，低于 29 秒的中路成绩几乎都来自搜索最优路线的 agent。榜单没有路线和操作者字段，所以按时间把全部 6 条快于 29 秒的记录放在单独一组，保留它们作为极限表现参考。其余记录中也可能有脚本。</p>
+<div class="two"><figure>
+<svg viewBox="0 0 384 200" role="img" aria-label="旧榜用时分布，各区间的人数依次为6、4、15、22、23、11、6">
+<rect x="6" y="125.4" width="42" height="33.599999999999994" rx="4" fill="#be6021"/><text x="27" y="117.4" font-size="15" font-weight="700" text-anchor="middle">6</text><text x="27" y="180" font-size="13" text-anchor="middle">&lt;29</text>
+<rect x="60" y="136.6" width="42" height="22.4" rx="4" fill="#176f7d"/><text x="81" y="128.6" font-size="15" font-weight="700" text-anchor="middle">4</text><text x="81" y="180" font-size="13" text-anchor="middle">29–30</text>
+<rect x="114" y="75" width="42" height="84" rx="4" fill="#89b6c2"/><text x="135" y="67" font-size="15" font-weight="700" text-anchor="middle">15</text><text x="135" y="180" font-size="13" text-anchor="middle">30–32</text>
+<rect x="168" y="35.80000000000001" width="42" height="123.19999999999999" rx="4" fill="#89b6c2"/><text x="189" y="27.80000000000001" font-size="15" font-weight="700" text-anchor="middle">22</text><text x="189" y="180" font-size="13" text-anchor="middle">32–35</text>
+<rect x="222" y="30.200000000000017" width="42" height="128.79999999999998" rx="4" fill="#89b6c2"/><text x="243" y="22.200000000000017" font-size="15" font-weight="700" text-anchor="middle">23</text><text x="243" y="180" font-size="13" text-anchor="middle">35–40</text>
+<rect x="276" y="97.4" width="42" height="61.599999999999994" rx="4" fill="#89b6c2"/><text x="297" y="89.4" font-size="15" font-weight="700" text-anchor="middle">11</text><text x="297" y="180" font-size="13" text-anchor="middle">40–45</text>
+<rect x="330" y="125.4" width="42" height="33.599999999999994" rx="4" fill="#89b6c2"/><text x="351" y="117.4" font-size="15" font-weight="700" text-anchor="middle">6</text><text x="351" y="180" font-size="13" text-anchor="middle">45–50</text>
+</svg><figcaption>旧版成绩条数 · 区间含下限，不含上限。区间宽度不同，柱高只表示条数。</figcaption></figure>
+<div><p>单列组用时 <b>27.37–28.62 秒</b>。其余 81 条里，只有 <b>4 条</b>跑进 30 秒，约占 4.9%。中间一半落在 32.23–38.30 秒。</p>
+<p>把筛选线从 29 秒提高到 30 秒，中位数只变动 0.35 秒。用约 35 秒观察主体区间、约 30 秒观察冲榜潜力，两个问题可以分开看。</p></div></div>
+<div class="scroll"><table><thead><tr><th>筛选条件</th><th>条数</th><th>最快</th><th>P10</th><th>中位</th><th>P90</th></tr></thead>
+<tbody><tr><td>全部个人最佳</td><td>87</td><td>27.37</td><td>29.43</td><td>34.63</td><td>41.38</td></tr>
+<tr class="focus"><td>≥ 29 秒</td><td>81</td><td>29.03</td><td>30.65</td><td>34.95</td><td>42.68</td></tr>
+<tr><td>≥ 30 秒</td><td>77</td><td>30.08</td><td>31.07</td><td>35.30</td><td>42.68</td></tr></tbody></table></div>
+<p class="subtle">线上版本为 rain-1-2f189389ea55，本地为 rain-3-5f75915d4d97。两版分榜。公开榜缺少失败次数、总局数、输入设备和路线，无法推算单局通关率或真人中路均值。全报告以秒计时，分位数取排序后从零开始的第 floor((n−1) × p) 项。</p>
+</section><section>
+<div class="tag">02　/　同版本对跑</div>
+<h2>最快差距小，容错差距大</h2>
+<div class="two">
+<figure><svg viewBox="0 0 420 305" role="img" aria-label="Gerstein 到大会堂的三条计划路径，左路经双币和大叔，右路经两张蹦床">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#cdded9" stroke-width="1"/></pattern></defs><rect width="420" height="305" rx="12" fill="#edf3eb"/><rect width="420" height="305" rx="12" fill="url(#grid)"/><polyline points="206,278 211,265 217,258 224,242 228,223 227,211 222,190 220,171 220,150 216,116 216,102 208,83 211,57 207,48 206,32" fill="none" stroke="#286988" stroke-linejoin="round" stroke-width="4" /><polyline points="206,278 193,240 165,198 161,164" fill="none" stroke="#c76518" stroke-linejoin="round" stroke-width="4" /><polyline points="161,164 162,99" fill="none" stroke="#c76518" stroke-linejoin="round" stroke-width="4" stroke-dasharray="6 4"/><polyline points="162,99 206,32" fill="none" stroke="#c76518" stroke-linejoin="round" stroke-width="4" /><polyline points="206,278 220,259 238,247 252,231 262,220 309,199" fill="none" stroke="#098477" stroke-linejoin="round" stroke-width="4" /><polyline points="309,199 314,122 262,65" fill="none" stroke="#098477" stroke-linejoin="round" stroke-width="4" stroke-dasharray="6 4"/><polyline points="262,65 206,32" fill="none" stroke="#098477" stroke-linejoin="round" stroke-width="4" /><circle cx="206" cy="32" r="6.5" fill="#286988" stroke="#fff" stroke-width="2"/><text x="218" y="35" font-size="14" font-weight="700" fill="#286988">大会堂</text><circle cx="206" cy="278" r="6.5" fill="#286988" stroke="#fff" stroke-width="2"/><text x="218" y="283" font-size="14" font-weight="700" fill="#286988">Gerstein</text><circle cx="193" cy="240" r="6.5" fill="#c76518" stroke="#fff" stroke-width="2"/><text x="155" y="248" font-size="14" font-weight="700" fill="#c76518">币 1</text><circle cx="165" cy="198" r="6.5" fill="#c76518" stroke="#fff" stroke-width="2"/><text x="125" y="204" font-size="14" font-weight="700" fill="#c76518">币 2</text><circle cx="161" cy="164" r="6.5" fill="#c76518" stroke="#fff" stroke-width="2"/><text x="119" y="163" font-size="14" font-weight="700" fill="#c76518">大叔</text><circle cx="314" cy="122" r="6.5" fill="#098477" stroke="#fff" stroke-width="2"/><text x="326" y="124" font-size="14" font-weight="700" fill="#098477">床 2</text><circle cx="309" cy="199" r="6.5" fill="#098477" stroke="#fff" stroke-width="2"/><text x="321" y="204" font-size="14" font-weight="700" fill="#098477">床 1</text><text x="182" y="172" font-size="14" font-weight="700" fill="#286988">中路</text>
+</svg><figcaption>测绘坐标等比例投影，虚线为飞行。图示使用规划点，实际入圈时机和终点判定会略有偏移。</figcaption></figure>
+<div>
+<p>每种走法使用同样的 27 组移动参数，观察跳水坑、喊借过和切弯的时机变化。先固定捡币和校准策略，再单独测试偏差。</p>
+<p><strong>中路调优线</strong>在这组参数中的最快用时为 30.83 秒，双币切线 30.75 秒，只差 0.08 秒。但两者的中位数相差 <b>2.55 秒</b>，说明左路对这三项操作的依赖小得多。</p>
+<p>另有一条专门调过输入时机的中路回放，用时 30.82 秒，成功跳过 7 次积水，踩水 0 次，喊借过 2 次。它是可复现的比较点，仍有继续优化的空间。</p>
+</div></div>
+<div class="scroll"><table><thead><tr><th>固定策略 · 每行 27 局</th><th>最快</th><th>中位</th><th>P90</th><th>超时</th></tr></thead><tbody>
+<tr class=""><td>中路 · 地图引导线</td><td>34.18</td><td>36.73</td><td>38.12</td><td>0</td></tr>
+<tr class="focus"><td>中路 · 调优线</td><td>30.83</td><td>33.37</td><td>35.28</td><td>0</td></tr>
+<tr class=""><td>左路 · 外圈双币</td><td>32.93</td><td>33.18</td><td>33.25</td><td>0</td></tr>
+<tr class=""><td>左路 · 外圈单币</td><td>34.72</td><td>35.23</td><td>35.28</td><td>0</td></tr>
+<tr class="focus"><td>左路 · 切线双币</td><td>30.75</td><td>30.82</td><td>31.00</td><td>0</td></tr>
+<tr class=""><td>左路 · 切线单币</td><td>31.95</td><td>32.00</td><td>32.15</td><td>0</td></tr>
+<tr class="focus"><td>右路 · 首次双完美</td><td>29.67</td><td>29.80</td><td>30.02</td><td>0</td></tr>
+<tr class=""><td>右路 · 回程双完美</td><td>31.42</td><td>31.55</td><td>31.72</td><td>0</td></tr>
+<tr class=""><td>右路 · 直奔第二床</td><td>41.62</td><td>42.08</td><td>42.57</td><td>0</td></tr></tbody></table></div>
+<p class="subtle">所有本地时间都来自脚本控制的正式模式。双完美要求两次指定时刻命中，表中不含玩家失误概率。一次独立的浏览器自动操作跑出双完美 29.93 秒，只用来交叉检查游戏画面和计时。</p>
+<h3>用时间拆解技能收益</h3>
+<p>总用时 = 接近互动点的时间 + 校准或交互 + 等待回弹 + 飞行 + 落地后跑动。以 60 Hz 重算整个过程。普通移动 3.49 m/s，冲刺 5.98 m/s，冲刺每秒消耗 10.4% 体力，跳跃消耗 10.3%，干地起跳越过水坑并落在干地可回 22.5%。积水中速度乘 0.33，湿鞋期间乘 0.66。互动和飞行期间每秒恢复 21.4% 体力，最多回满。落点相同也可能因人群或剩余体力产生不同结果。</p>
+<div class="note"><strong>当前回归测试的判据</strong>　在固定脚本下，双币切线与调优中路相差不到 1 秒，双完美比中路快 0 到 1.6 秒。对应的三次单跑为 30.83、30.82、29.83 秒。这个范围是本项目选的设计目标。它能防止再次出现轻松领先五秒的情况，但不能证明所有路线已经公平。</div>
+</section>
+<section>
+<div class="tag">03　/　左路</div>
+<h2>记住币位，比贴着外圈跑快 2.36 秒</h2>
+<p>双币切线在两个币之间直接转向大叔，省去外圈弧线。两币的中位数从 33.18 缩至 30.82 秒。只拿第一枚就切向大叔也能跑到 32.00 秒，比双币切线慢 1.18 秒。金币的价值取决于为了它绕了多少路。</p>
+<div class="scroll"><table><thead><tr><th>交互</th><th>落点 (x,z)</th><th>准备</th><th>飞行</th><th>合计</th></tr></thead>
+<tbody><tr><td>0 枚 · 送回起点</td><td>95.39, −17</td><td>1.10</td><td>2.60</td><td>3.70</td></tr>
+<tr><td>1 枚 · 近抛</td><td>39, 65</td><td>1.10</td><td>1.60</td><td>2.70</td></tr>
+<tr class="focus"><td>2 枚 · 远抛</td><td>17, 78</td><td>1.10</td><td>1.83</td><td>2.93</td></tr></tbody></table></div>
+<p>金币位于 (80, 5) 和 (69, 37)，拾取半径 1.45 米。大叔位于 (52, 52.6)，在 4.6 米内按 E 交互。下表分别横向偏移两枚币的瞄准点，步长 0.5 米，枚举全部组合，保留原有拾取判定。瞄准点落在半径外时，途中仍可能擦到金币。</p>
+<div class="scroll"><table><thead><tr><th>瞄准偏差</th><th>两枚</th><th>一枚</th><th>零枚</th><th>超时</th><th>均值</th></tr></thead><tbody>
+<tr><td>±1.0 m</td><td>25 / 25</td><td>0</td><td>0</td><td>0</td><td>30.94</td></tr>
+<tr><td>±1.5 m</td><td>45 / 49</td><td>4</td><td>0</td><td>0</td><td>30.98</td></tr>
+<tr><td>±2.0 m</td><td>51 / 81</td><td>28</td><td>2</td><td>2</td><td>32.37</td></tr>
+</tbody></table></div>
+<p class="subtle">脚本始终尝试交互，零币被扔回后直接冲终点。超时以 50 秒计入均值。测试只覆盖横向瞄准误差，未模拟玩家没看见金币、错过 E 键或主动放弃交互。</p>
+</section>
+<section>
+<div class="tag">04　/　右路</div>
+<h2>双完美很快，补跳也有价值</h2>
+<p>第一张床位于 (12, −41)，第二张位于 (−31, −13)。两次完美分别飞行 2.00 和 2.10 秒。第一跳完美直接进第二张床，第二跳完美落到 (−41, 38)，还要自己跑完最后一段。</p>
+<p>指针从 −1 扫到 +1 再返回。每次校准的指针位置为 <code>1 − 2 × |tick / S − 1|</code>，两床的 S 分别为 78、66。按下空格或点校准条时读取位置的绝对值，≤ 0.055 为完美，≤ 0.27 为漂亮，≤ 0.66 为偏离，其余及超时为反弹。落点方向取决于指针在中心哪侧。</p>
+<div class="scroll"><table><thead><tr><th>校准</th><th>首次完美帧</th><th>回程完美帧</th><th>单次窗口</th><th>校准限时</th></tr></thead><tbody>
+<tr><td>第一张床</td><td>37–41</td><td>115–119</td><td>5 帧 ≈ 83 ms</td><td>2.6 s</td></tr>
+<tr><td>第二张床</td><td>32–34</td><td>98–100</td><td>3 帧 ≈ 50 ms</td><td>2.2 s</td></tr>
+</tbody></table></div>
+<p>每个回弹周期有 14 帧接触床面、38 帧腾空。锁定后等到床面向上回到原高才发射。首次双完美从上床至落地共 390 帧，约 6.50 秒。若两次都等回程，整局中位数从 29.80 增加到 31.55 秒。测试模式取消了整局倒计时，校准本身的窗口和失败条件保持原样。</p>
+<h3>试着改变两次按键的误差</h3>
+<p>把首次过中心的第 39、33 帧作为目标。假设两次偏差独立，且在 −k 到 +k 的整数帧内等概率出现。每档枚举 (2k+1)² 种输入，其他移动参数固定。默认第一跳失手后直接跑向终点，补救策略则转向第二张床再校准。</p>
+<div class="lab">
+<div class="top"><label for="spread">每一跳最多偏离中心</label><strong id="rangeText">±4 帧</strong></div>
+<input id="spread" type="range" min="0" max="5" step="1" value="3">
+<div class="kpis" aria-live="polite"><div><b id="chance">18.5%</b><span>直接跑进 30 秒</span></div><div><b id="direct">35.53 s</b><span>直接跑均值</span></div><div><b id="recover">32.81 s</b><span>补踩第二床均值</span></div></div>
+</div>
+<div class="scroll"><table id="errors"><thead><tr><th>偏差</th><th>跑进 30 秒 / 总数</th><th>直接跑 &lt;30 s</th><th>直接跑均值</th><th>补救均值</th></tr></thead><tbody><tr><td>±1</td><td>9 / 9</td><td>100.0%</td><td>29.83</td><td>29.83</td></tr>
+<tr><td>±2</td><td>15 / 25</td><td>60.0%</td><td>31.20</td><td>31.20</td></tr>
+<tr><td>±3</td><td>15 / 49</td><td>30.6%</td><td>34.07</td><td>32.23</td></tr>
+<tr><td>±4</td><td>15 / 81</td><td>18.5%</td><td>35.53</td><td>32.81</td></tr>
+<tr><td>±6</td><td>15 / 169</td><td>8.9%</td><td>36.98</td><td>33.42</td></tr>
+<tr><td>±8</td><td>15 / 289</td><td>5.2%</td><td>37.69</td><td>33.71</td></tr></tbody></table></div>
+<p>以 ±4 帧为例，第一张床有 5 个完美时刻，第二张有 3 个。9 × 9 个按键组合中，15 个双完美都跑进 30 秒。允许补踩后，平均节省 2.72 秒。这里的 18.5% 描述这套输入模型，真人命中率还要看练习、设备延迟和按键偏早偏晚的习惯。</p>
+<h3>一次偏差具体损失多少</h3>
+<div class="scroll"><table><thead><tr><th>错过中心的情况</th><th>最快</th><th>中位</th><th>P90</th><th>超时</th></tr></thead><tbody><tr class=""><td>第一跳早 · 漂亮</td><td>38.65</td><td>38.92</td><td>39.12</td><td>0</td></tr>
+<tr class="focus"><td>第一跳早 · 补踩完美</td><td>31.65</td><td>31.78</td><td>31.95</td><td>0</td></tr>
+<tr class=""><td>第一跳晚 · 漂亮</td><td>40.33</td><td>40.65</td><td>40.90</td><td>0</td></tr>
+<tr class="focus"><td>第一跳晚 · 补踩完美</td><td>30.92</td><td>31.07</td><td>31.23</td><td>0</td></tr>
+<tr class=""><td>第二跳早 · 漂亮</td><td>33.18</td><td>33.63</td><td>33.78</td><td>0</td></tr>
+<tr class=""><td>第二跳晚 · 漂亮</td><td>32.65</td><td>32.82</td><td>33.03</td><td>0</td></tr>
+<tr class=""><td>第一跳偏离</td><td>42.43</td><td>42.73</td><td>43.82</td><td>0</td></tr>
+<tr class=""><td>第二跳偏离</td><td>35.50</td><td>35.67</td><td>35.82</td><td>0</td></tr>
+<tr class="warn"><td>第一跳反弹</td><td>—</td><td>—</td><td>—</td><td>27</td></tr>
+<tr class=""><td>第二跳反弹</td><td>43.93</td><td>44.32</td><td>44.52</td><td>0</td></tr></tbody></table></div>
+<p class="subtle">首跳漂亮为早或晚 7 帧，次跳漂亮为早或晚 6 帧。偏离取晚 17 或 15 帧，反弹取第 2 帧。首跳出错后未标补救的行一律直接跑向终点。超时行没有完赛用时。实际玩家仍能回头尝试。</p>
+</section><section>
+<div class="tag">05　/　下一次调参</div>
+<h2>先收集同一批人的三路成绩</h2>
+<p>双币和双完美都达到了能争高分的目标。当前最大的未知是，记住两枚币之后，玩家是否会很快放弃中路。另一个未知是，玩家第一次失手后是否能看懂补跳路线。建议按以下顺序验证。</p>
+<ol>
+<li><strong>同人对跑。</strong>先招 12 位试玩者作为小规模试验。按不同顺序轮换三条路线，每条先熟悉 2 次，再正式跑 5 次。使用原速、有限体力和 50 秒倒计时。保留所有失败，键鼠和触屏分组，脚本单列。样本量仅用于发现问题。</li>
+<li><strong>同时看速度与稳定性。</strong>对每人每条路线计算完赛率、低于 30 秒的比例、最佳时间及含超时的中位数，再用同一个人的左右路减中路。分别记两枚币的拾取结果、第一次和第二次按键帧、错过首跳后是否补踩。分析真人时以测试来源标注为准，保留人工跑出的 29 秒以下成绩。</li>
+<li><strong>左路优先验证。</strong>若同人双币中位数持续快过中路 1 秒以上且完赛率更高，先只把远抛落点沿终点反方向收回 3 米。按 5.98 m/s 粗估增加 0.50 秒，再用回放核对地形和人群。保留金币拾取半径，避免一边降低可见度一边加大瞄准难度。</li>
+<li><strong>右路先区分输入难度和发现难度。</strong>首跳偏晚 7 帧，补踩再完美时中位数可从 40.65 降至 31.07 秒。若很少有人发现第二张床，先试短暂方向提示。若主要问题是手机第二跳命中率低，再单独比较 3 帧和 5 帧窗口。以上改动尚未应用。</li>
+</ol>
+</section>
+<section>
+<div class="tag">06　/　复现与边界</div>
+<h2>复跑这组数据</h2>
+<p>在项目根目录用 Node 24 执行 <code>node tools/route-balance.mjs</code>。每次从正式赛道起点重新创建比赛，只发送方向、前进、冲刺、跳跃和借过指令。脚本按固定路点持续冲刺，遇水尝试起跳，拥挤时喊借过。19 个策略各跑 27 局，共 513 局，完赛的 486 局另用 <code>verifyRun</code> 重放核对。另行枚举 155 个金币偏移组合和 622 个按键组合，按键实验对首跳失误再跑一遍补救策略。</p>
+<p>三个移动参数分别是提前看水距离 0.36 / 0.63 / 0.90 米、拥挤减速系数阈值 0.55 / 0.64 / 0.74、进入下一段的路点半径 0.25 / 0.70 / 1.10 米。固定输入实验默认取 0.63、0.64、0.45。调优中路单次参照取 0.26、0.82、0.45。场景和人群使用游戏内同一初始状态。每个组合等权，无随机玩家采样。</p>
+<p><code>src/race.js</code> 负责体力、地面移动和回放，<code>src/ring-road.js</code> 负责金币与抛掷，<code>src/trampoline.js</code> 负责校准和落点。执行 <code>npm test</code> 检查判定、回放和计时。测试模式仅复用一帧输入，独立正计时，不申请比赛票据，不保存个人最佳，不提交排行榜。按 V 切换 3 倍地面移动速度。彩带、摔倒镜头和音效只影响表现，无额外罚时。</p>
+<p class="subtle">方法参考　<a href="https://doctor-g.github.io/game-design-concepts/level_16/">Ian Schreiber · Game Balance</a> 关于不同策略与玩家技能差异的讨论，以及 <a href="https://gamestudies.org/1101/articles/williams_nesbitt_eidels_elliott">Williams 等 · Balancing Risk and Reward</a> 对风险和回报的定量分析。本文的窗口、阈值和目标秒数均来自游戏实现或本次设计假设。</p>
+</section>
+<footer>UofTA　 /　 雨后赶课　 ·　 记录于 terry 本地分支　 ·　 公开榜仅使用匿名汇总</footer>
+</main>
+<script>
+const slider=document.getElementById('spread')
+const rows=Array.from(document.querySelectorAll('#errors tbody tr'))
+function update(){
+  const row=rows[slider.value], values=Array.from(row.cells,c=>c.textContent)
+  for(const item of rows) item.classList.toggle('focus',item===row)
+  document.getElementById('rangeText').textContent=values[0]+' 帧　≈ ±'+(Number(values[0].slice(1))*1000/60).toFixed(1)+' ms'
+  document.getElementById('chance').textContent=values[2]
+  document.getElementById('direct').textContent=values[3]+' s'
+  document.getElementById('recover').textContent=values[4]+' s'
+}
+slider.addEventListener('input',update)
+update()
+</script>
+</html>

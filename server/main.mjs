@@ -141,13 +141,15 @@ export function createGameServer({
   return server
 }
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const dev = process.argv.includes('--dev')
   const server = createGameServer({
+    root: dev ? resolve(base, '.cache/dev') : undefined,
     database: process.env.SCORES_FILE || undefined,
     publicOrigin: process.env.PUBLIC_ORIGIN || '',
     proxy: process.env.TRUST_PROXY === '1',
     secure: process.env.COOKIE_SECURE === '1',
   })
-  const host = process.env.HOST || '127.0.0.1'
+  const host = dev ? '127.0.0.1' : process.env.HOST || '127.0.0.1'
   server.listen(Number(process.env.PORT || 4179), host, () => {
     console.log('CLASS DASH running at http://' + host + ':' + server.address().port)
   })

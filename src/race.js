@@ -1,6 +1,8 @@
 // No renderer, browser globals or wall clock. A run is exactly a stream of
 // movement commands. The server computes its own time and distance by replay.
 import course from './course.json' with { type: 'json' }
+import { beginToss, collect, helper, nearHelper, stepToss } from './ring-road.js'
+import { mountPad, stepBounce, MOUNT, showPad, rimRadius } from './trampoline.js'
 import { start } from './routes.js'
 import { inWater } from './pools.js'
 export { course }
@@ -9,7 +11,7 @@ export const limit = 50,
   dt = 1 / rate,
   bytesPerFrame = 5,
   maxTicks = limit * rate
-export const raceVersion = 'rain-1-' + course.id
+export const raceVersion = 'rain-3-' + course.id
 export const DASH = 1,
   PHONE = 2,
   JUMP = 4,
@@ -59,6 +61,10 @@ export function height(x, z) {
   return y
 }
 export function free(x, z, fromX, fromZ) {
+  // Leave room for the cardboard and the runner's hands. Only the scripted
+  // embrace moves the camera closer than this.
+  if ((x-helper[0])**2 + (z-helper[1])**2 < .9**2) return false
+  if ((x-showPad[0])**2 + (z-showPad[1])**2 < (rimRadius+.4)**2) return false
   if (x * x + z * z > 116.5 ** 2 || x > 107 || x < -106 || z > 111 || z < -110) return false
   if (Math.abs(height(x, z) - height(fromX, fromZ)) > 0.235) return false
   for (const k of buildings(x, z)) {
@@ -145,6 +151,16 @@ export function advancePeople(people, secs, x, z, yaw, call, show = true, state 
     p.offZ += (sn * offset - p.offZ) * (offset ? approach : retreat)
     p.x = xx + p.offX
     p.z = zz + p.offZ
+    // Keep passing shoulders and umbrella rims out of the embrace.
+    if (state?.coins != null && p.pts) {
+      const dx = p.x - helper[0], dz = p.z - helper[1]
+      const d2 = dx*dx + dz*dz
+      if (d2 < 1.24**2) {
+        const k = 1.24 / Math.sqrt(d2 || 1)
+        p.x = helper[0] + (d2 ? dx*k : 1.24)
+        p.z = helper[1] + dz*k
+      }
+    }
     if (r > 16) continue
     let dist = Math.sqrt((p.x - x) ** 2 + (p.z - z) ** 2)
     if (dist < 0.445 && p.pose !== -2) {
@@ -166,8 +182,9 @@ export function traction(s, vx, vz) {
   }
   return Math.max(s.call > 0 ? 0.71 : 0.252, 1 / (1 + pressure * 1.46))
 }
-export function createRace() {
-  const s = runnerState(...start.slice(0, 2), -1.697, limit, createCrowd())
+export function createRace({practice=false}={}) {
+  const s = runnerState(...start.slice(0, 2), -1.697, practice ? 0 : limit, createCrowd())
+  Object.assign(s, { practice, turbo:false, picked: 0, coins: 0, paid: 0, toss: null, bounce: null })
   advancePeople(s.people, 0, s.x, s.z, s.yaw, 0, true, s)
   return s
 }
@@ -223,9 +240,31 @@ export function atHall(x, z) {
 }
 export function advanceRace(s, tape) {
   if (s.state !== 'run') return
-  s.events = advanceRunner(s, tape, s.tick * bytesPerFrame)
-  if (atHall(s.x, s.z)) s.state = 'win'
-  else if (s.tick >= maxTicks) s.state = 'late'
+  // Untimed practice reuses one input frame and never creates a replay.
+  const i = s.practice ? 0 : s.tick * bytesPerFrame
+  if ((tape[i+4] & CALL) && nearHelper(s)) beginToss(s)
+  if (s.toss || s.bounce) {
+    s.events = advanceClock(s) | (s.toss ? stepToss(s) : stepBounce(s, tape[i+4] & JUMP))
+    s.cool = Math.max(0, s.cool - dt)
+    s.stamina = Math.min(1, s.stamina + .214 * dt)
+    if (s.stamina > .31) s.winded = false
+    advancePeople(s.people, dt, s.x, s.z, s.yaw, 0, true, s)
+  } else {
+    s.events = advanceRunner(s, tape, i) | collect(s)
+    if (mountPad(s)) s.events = (s.events & TICK) | MOUNT
+  }
+  if (!s.toss && !s.bounce && atHall(s.x, s.z)) s.state = 'win'
+  else if (!s.practice && s.tick >= maxTicks) s.state = 'late'
+}
+function advanceClock(s) {
+  s.tick++
+  s.elapsed = s.tick / rate
+  if (s.practice) {
+    s.timer = s.elapsed
+    return 0
+  }
+  s.timer = limit - s.elapsed
+  return s.timer <= 5 && s.timer > 0 && s.tick % rate === 0 ? TICK : 0
 }
 // Always 60 Hz, including during a lower-frequency network input frame.
 export function advanceRunner(s, tape, i, street = null) {
@@ -258,12 +297,7 @@ export function advanceRunner(s, tape, i, street = null) {
     s.calls++
     events |= CALL
   }
-  if (!street) {
-    s.tick++
-    s.elapsed = s.tick / rate
-    s.timer = limit - s.elapsed
-    if (s.timer <= 5 && s.timer > 0 && s.tick % rate === 0) events |= TICK
-  }
+  if (!street) events |= advanceClock(s)
   s.lockJump = Math.max(0, s.lockJump - dt)
   s.soak = Math.max(0, s.soak - dt)
   s.cool = Math.max(0, s.cool - dt - 1e-12)
@@ -292,7 +326,7 @@ export function advanceRunner(s, tape, i, street = null) {
   if (s.stamina < 0.003) s.winded = true
   if (s.stamina > 0.31) s.winded = false
   s.isDash = !!(flags & DASH && len && !s.winded)
-  s.stamina = clamp(s.stamina + dt * (s.isDash ? -0.104 : len ? 0.117 : 0.214), 0, 1)
+  s.stamina = s.practice ? 1 : clamp(s.stamina + dt * (s.isDash ? -0.104 : len ? 0.117 : 0.214), 0, 1)
   advancePeople(s.people, dt, s.x, s.z, yaw, s.call, true, s)
   s.grip = traction(s, vx, vz)
   s.slow = clamp(s.slow + (s.grip < 0.57 && len ? dt : -dt * 2), 0, 1.9)
@@ -300,12 +334,13 @@ export function advanceRunner(s, tape, i, street = null) {
     events |= STUCK
     s.slow = 0
   }
-  const ms =
+  const turbo = s.practice && s.turbo
+  const ms = (turbo ? 3 : 1) *
     ((s.isDash ? 5.98 : 3.49) + (street ? street.bonus : 0)) * s.grip * (wet ? 0.33 : s.soak > 0 ? 0.66 : 1) * (flags & PHONE ? 0.75 : 1)
   const beforeX = s.x,
     beforeZ = s.z
   if (len) {
-    const steps = street ? Math.max(2,Math.ceil(ms*dt/.06)) : 2
+    const steps = street || turbo ? Math.max(2,Math.ceil(ms*dt/.06)) : 2
     const mx = (dt / steps) * ms * vx,
       mz = (dt / steps) * ms * vz
     for (let n = 0; n < steps; n++) {
