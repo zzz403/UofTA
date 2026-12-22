@@ -41,7 +41,7 @@ function stats(run) {
 // A run and the campus record can have different times. This panel always
 // describes the just-finished run. The server receipt lives in standings.js.
 export function showResult(run, best, remaining) {
-  const won = !!best
+  const won = run.practice || !!best
   const { distance, splashes, timer, elapsed } = run
   $('menu').classList.toggle('late', !won)
   $('menu').scrollTop = 0
@@ -49,14 +49,14 @@ export function showResult(run, best, remaining) {
   $('score').textContent = won ? elapsed.toFixed(2) : remaining
   $('unit').textContent = won ? t('秒', 's') : t('米', 'm')
   const margin = Math.max(0, timer).toFixed(2)
-  $('margin').textContent = won
+  $('margin').textContent = run.practice ? t('测试完成', 'Practice complete') : won
     ? timer > 0
       ? t('提前 ' + margin + ' 秒', margin + ' s early')
       : t('踩铃抵达', 'Right on the bell')
     : t('剩余距离', 'To the finish')
   const pb = $('personalBest')
   pb.classList.toggle('record', !!best?.pb)
-  pb.lastElementChild.textContent = !won
+  pb.lastElementChild.textContent = run.practice ? t('不计成绩', 'Unranked') : !won
     ? t('用时 ' + elapsed.toFixed(0) + ' 秒', elapsed.toFixed(0) + ' s elapsed')
     : best.pb
       ? t('个人新纪录', 'New personal best')

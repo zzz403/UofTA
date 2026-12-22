@@ -4,6 +4,7 @@ const {
   outputFiles: [{ text }],
 } = await build({
   entryPoints: ['src/tour.js'],
+  define: { __LOCAL_DEV__: 'false' },
   bundle: true,
   write: false,
   loader: { '.woff2': 'dataurl', '.webp': 'dataurl', '.bin': 'base64' },

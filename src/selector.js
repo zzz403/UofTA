@@ -5,6 +5,7 @@ import rain from '../assets/intro_classic.webp'
 import exam from '../assets/intro_exam.webp'
 import george from '../assets/intro_george.webp'
 import { pickerSkin } from './selector-style.js'
+import { onLoopback, addPracticeControls } from './practice.js'
 
 const images = { classic: rain, george, exam }
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
@@ -70,6 +71,9 @@ export function coursePicker(start) {
     el(selector).textContent = s
   }
   let selected = classic
+  const practice = __LOCAL_DEV__ && onLoopback() && addPracticeControls(dialog)
+  if (practice) practice.onchange = () => choose(selected)
+  const testing = () => !!practice && selected === classic && practice.checked
   const rows = tracks.map((track, i) => {
     const row = document.createElement('button')
     row.dataset.track = track.id
@@ -81,6 +85,10 @@ export function coursePicker(start) {
   })
   function choose(track) {
     selected = track
+    if (__LOCAL_DEV__ && practice) {
+      el('#practice-option').hidden = track !== classic
+      copy('#practice-option span', t('测试模式 · 无限时间和体力 · 不计成绩','Practice · Unlimited time & stamina · Unranked'))
+    }
     for (const [i, row] of rows.entries()) row.setAttribute('aria-pressed', String(tracks[i] === selected))
     const image = el('img')
     if (image.getAttribute('src') !== images[track.id]) {
@@ -97,11 +105,11 @@ export function coursePicker(start) {
     const previous = bestTime(track)
     const metrics = [
       track.metres + ' m',
-      track.seconds + ' s',
+      testing() ? '∞' : track.seconds + ' s',
       t('最佳 ', 'PB ') + (previous ? previous.toFixed(2) + ' s' : '—'),
     ]
     dialog.querySelectorAll('.numbers b').forEach((el, i) => (el.textContent = metrics[i]))
-    copy('#track-play span', t('开始比赛', 'Start race'))
+    copy('#track-play span', __LOCAL_DEV__ && testing() ? t('开始测试','Practice') : t('开始比赛', 'Start race'))
   }
   function open(track = selected) {
     copy('#track-back span', t('返回', 'Back'))
@@ -114,7 +122,7 @@ export function coursePicker(start) {
   }
   function play() {
     dialog.close()
-    start(selected)
+    start(selected, testing())
   }
   el('#track-back').onclick = () => dialog.close()
   el('#track-play').onclick = play

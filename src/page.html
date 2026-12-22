@@ -403,6 +403,125 @@
         font-size: 10px;
         color: var(--acid);
       }
+      #loonies, #ring-action {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 24px;
+        color: #ffda63;
+        background: #17232cf2;
+        font: 800 14px/1.2 var(--font);
+        text-shadow: none;
+        padding: 6px 11px;
+        white-space: nowrap;
+        width: max-content;
+      }
+      #loonies { margin-top: 8px; font-size: 12px; padding: 4px 8px; opacity: .85 }
+      #loonies i {
+        width: 15px;
+        height: 15px;
+        border: 2px solid #ffdb7ba3;
+        border-radius: 50%;
+        margin-right: -4px;
+      }
+      #loonies i + i { margin-right: 1px }
+      #loonies[data-count="1"] i:first-child, #loonies[data-count="2"] i {
+        background: #ffcd3f;
+        border-color: #ffec98;
+        box-shadow: inset 0 0 0 2px #da8514;
+      }
+      #ring-action {
+        position: absolute;
+        transform: translate(-50%,-100%);
+        color: #201710;
+        background: #ffda63;
+        box-shadow: 0 2px 8px #24130550;
+        top: 78%;
+        left: 50%;
+        z-index: 2;
+        padding: 9px 16px;
+        min-height: 44px;
+        touch-action: none;
+      }
+      #ring-action kbd { color: white; background: #261d14; border: 0 }
+      @media (pointer: coarse) { #ring-action kbd { display: none } }
+      #pad-hint, #pad-meter {
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        text-shadow: none;
+        color: #fffdf0;
+        font-weight: 800;
+        background: #101e2cf5;
+        border: 2px solid #fffdf0;
+        box-shadow: 4px 5px 0 #09131c, 7px 8px 0 var(--acid);
+      }
+      #pad-hint {
+        top: 69%;
+        padding: 8px 16px;
+        border-radius: 24px;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      #pad-meter {
+        display: block;
+        top: 57%;
+        width: min(440px,82vw);
+        font-size: clamp(14px,1.5vw,18px);
+        padding: 14px 20px 15px;
+        border-radius: 14px;
+        touch-action: none;
+        z-index: 3;
+      }
+      #pad-meter strong {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-style: italic;
+      }
+      #pad-time { color: var(--acid); font-variant-numeric: tabular-nums }
+      #pad-track {
+        display: block;
+        position: relative;
+        height: 25px;
+        width: 100%;
+        margin: 18px 0 16px;
+        border-radius: 5px;
+        background: linear-gradient(to right,
+          #f15b51 0 calc(50% - var(--zone2)),
+          #ffb750 0 calc(50% - var(--zone1)),
+          #43cfc8 0 calc(50% - var(--zone0)),
+          var(--acid) 0 calc(50% + var(--zone0)),
+          #43cfc8 0 calc(50% + var(--zone1)),
+          #ffb750 0 calc(50% + var(--zone2)),
+          #f15b51 0);
+      }
+      #pad-track::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 9px;
+        height: 9px;
+        transform: translate(-50%,-50%) rotate(45deg);
+        border: 3px solid #12212d;
+      }
+      #pad-needle {
+        position: absolute;
+        width: 9px;
+        height: 45px;
+        top: -10px;
+        transform: translateX(-50%);
+        background: white;
+        border: 2px solid #09131c;
+        border-radius: 4px;
+        box-shadow: 0 1px 3px #0005;
+      }
+      #pad-meter kbd { color: #111f26; background: var(--paper); padding: 2px 8px }
+      @media (pointer: coarse) {
+        #pad-meter kbd { display: none }
+        #pad-meter { top: 43%; width: min(440px,78vw) }
+      }
       #stamina {
         position: absolute;
         left: var(--pad);
@@ -479,6 +598,14 @@
       }
       #hud.striding #notice {
         top: 24%;
+        bottom: auto;
+      }
+      #hud.ring-toss #dot,
+      #hud.ring-toss #hints {
+        display: none;
+      }
+      #hud.ring-toss #notice {
+        top: 78%;
         bottom: auto;
       }
       #callHint {
@@ -2016,7 +2143,16 @@
       <div id="clock">
         <small><i class="mini"></i> <span data-zh="距上课还有" data-en="Class starts in"></span></small
         ><strong id="time">50.0</strong>
+        <div id="loonies" hidden><i></i><i></i><b>0 / 2</b></div>
       </div>
+      <button id="ring-action" hidden><kbd>E</kbd><span></span></button>
+      <span id="pad-hint" hidden data-zh="踩上蹦床开始校准" data-en="Step on to line up a bounce"></span>
+      <button id="pad-meter" hidden>
+        <strong><span id="pad-label"></span><span id="pad-time"></span></strong>
+        <span id="pad-track"><i id="pad-needle"></i></span>
+        <kbd data-zh="空格" data-en="SPACE"></kbd>
+        <span data-zh="指针对准中心时起跳" data-en="Hit the centre to launch"></span>
+      </button>
       <div id="goal">
         <span></span><svg viewBox="0 0 24 24"><path d="m4 8 8 8 8-8" /></svg>
       </div>

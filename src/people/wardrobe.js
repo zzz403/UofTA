@@ -44,7 +44,7 @@ function simpleHead(g,i,{face,cut,pack},look) {
  if(mode==='tail'||mode==='bun')g.ellipsoid(0,y+.083,-.088,.055,.058,.049,cut,hairTag,7,4)
 }
 
-function coat(g,i,{pack,face},look){
+export function coat(g,i,{pack,face},look){
  const {fem,hem,slim,hood,parka,varsity,scarf,jacket}=look
  const track=look.coat===4
  const trim=varsity?0x232c37:track?0x494b4d:tone(jacket,.576)
@@ -118,7 +118,7 @@ function coat(g,i,{pack,face},look){
  }
 }
 
-function legs(g,i,{pants,boot},look){
+export function legs(g,i,{pants,boot},look){
  const {fem,slim}=look
  const factor=(i%3===2?1.111:i%3===0?1.05:.938)*(fem?.929:1)
  const sock=i%3===2?thread:black

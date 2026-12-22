@@ -16,10 +16,13 @@ const samples = lighting.layout.reduce((n, pair) => n + pair[1], 0)
 if (inflateSync(readFileSync('assets/daylight.bin')).byteLength !== samples + 768 * 768)
   throw Error('Missing or incomplete baked daylight')
 
-const dir = resolve('dist')
+// Keep the development bundle out of both the release directory and offline HTML.
+const dev = process.argv.includes('--dev')
+const dir = resolve(dev ? '.cache/dev' : 'dist')
 mkdirSync(dir, { recursive: true })
 const { outputFiles } = await build({
   entryPoints: ['src/tour.js'],
+  define: { __LOCAL_DEV__: String(dev) },
   outdir: dir,
   bundle: true,
   minify: true,
@@ -91,4 +94,4 @@ for (const name of readdirSync(dir)) {
   if (!/^(campus-.+|classdash)-[A-Z0-9]{8}\.(webp|woff2|js|bin|jpg)$/.test(name)) continue
   if (!current.has(resolve(dir, name))) unlinkSync(resolve(dir, name))
 }
-console.log('Hosted game in dist/ and offline game in index.html • ' + raceVersion)
+console.log((dev ? 'Local game in .cache/dev/' : 'Hosted game in dist/ and offline game in index.html') + ' • ' + raceVersion)
